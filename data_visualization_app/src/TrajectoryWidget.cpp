@@ -12,6 +12,11 @@
 #include "TrajectoryWidget.hpp"
 #include <QResizeEvent>
 
+/**
+ * @brief Konstruktor nowego obiektu TrajectoryWidget
+ * 
+ * @param[in] parent - wskaźnik na rodzica obiektu 
+ */
 TrajectoryWidget::TrajectoryWidget(QWidget *parent) : QWidget(parent)
 {
     setMinimumSize(200, 200);
@@ -36,6 +41,11 @@ TrajectoryWidget::TrajectoryWidget(QWidget *parent) : QWidget(parent)
     reset();
 }
 
+/**
+ * @brief Funkcja resetująca widget trajektorii
+ * 
+ * Funkcja resetująca widget trajektorii poprzez przyjęcie wartości początkowych
+ */
 void TrajectoryWidget::reset()
 {
    m_x = 0.0;
@@ -52,6 +62,14 @@ void TrajectoryWidget::reset()
    QWidget::update();
 }
 
+/**
+ * @brief Funkcja aktualizująca informację o położeniu robota na trajektorii
+ * 
+ * Funkcja na podstawie prędkości obrotu koł robota oblicza i aktualizuję pozycje robota na trajektorii
+ * @param[in] speedL - prędkość lewego koła robota
+ * @param[in] speedR - prędkość prawego koła robota
+ * @param[in] dt_ms - czas próbkowania między aktualizacją kolejnych punktów trajektorii
+ */
 void TrajectoryWidget::update(int speedL, int speedR, double dt_ms)
 {
    m_currentSpeedL = speedL / 100.0; //zakres (-1 -> 1) do rysowania strzalki
@@ -91,6 +109,11 @@ void TrajectoryWidget::update(int speedL, int speedR, double dt_ms)
    QWidget::update();
 }
 
+/**
+ * @brief Funckja obliczająca skalę widgetu trajektorii
+ * 
+ * Funkcja na podstawie pozycji robota oblicza skalę mapy w jakiej powinna być wyświetlana trajektoria
+ */
 void TrajectoryWidget::autoScale()
 {
     if (m_count < 2) return;
@@ -128,11 +151,29 @@ void TrajectoryWidget::autoScale()
     m_offsetY = height() / 2.0 + centralY * m_scale;
 }
 
+/**
+ * @brief Funkcja przeliczająca współrzędne świata rzeczywistego na współrzędne ekranu
+ * 
+ * Funkcja przekształca pozycję robota wyrażoną w metrach (układ świata)
+ * na pozycję w pikselach (układ ekranu). Oś Y jest odwrócona — w układzie
+ * świata Y rośnie w górę (północ), natomiast na ekranie Y rośnie w dół.
+ * @param[in] x - współrzędna pozioma w układzie świata [m]
+ * @param[in] y - współrzędna pionowa w układzie świata [m]
+ * @param[out] QPointF - punkt w układzie ekranu [px]
+ */
 QPointF TrajectoryWidget::worldToScreen(double x, double y) const
 {
     return QPointF(m_offsetX + x*m_scale, m_offsetY - y*m_scale);
 }
 
+/**
+ * @brief Funkcja określająca kolor ścieżki w zależności od prędkości robota
+ * 
+ * Funkcja wybiera kolor rysowania ścieżki trajektorii robota na podstawie
+ * jego znormalizowanej prędkości
+ * @param[in] normalizedSpeed - znormalizowana prędkość robota
+ * @param[out] QColor - kolor rysowania ścieżki 
+ */
 QColor TrajectoryWidget::speedToColor(double normalizedSpeed) const
 {
     double ratio = qBound(0.0, qAbs(normalizedSpeed), 1.0);
@@ -142,6 +183,15 @@ QColor TrajectoryWidget::speedToColor(double normalizedSpeed) const
     return QColor(qMin(r, 255),qMin(g, 255), 0);
 }
 
+/**
+ * @brief Funkcja rysująca widget trajektorii
+ * 
+ * Funkcja rysuję widget trajektorii, w tym grid, punkt startu,
+ * poruszającego się robota, trajektorie z odpowiednimi kolorami
+ * w zależności od prędkości, strzałkę określająca kierunek poruszania się robota,
+ * funkcjonalny przycisk do resetowania trajektorii
+ * 
+ */
 void TrajectoryWidget::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
@@ -245,6 +295,16 @@ void TrajectoryWidget::paintEvent(QPaintEvent *)
     p.restore();
 }
 
+
+/**
+ * @brief Funkcja obsługuje zdarzenie zmiany rozmiaru widgetu
+ * 
+ * Funkcja wywoływana automatycznie przez Qt przy każdej zmianie rozmiaru widgetu.
+ * Odpowiada za aktualizację pozycji przycisku Reset (prawy górny róg),
+ * wyśrodkowanie robota na ekranie gdy trajektoria jest pusta oraz
+ * przeliczenie skali i przesunięcia widoku.
+ * @param[in] event - wskaźnik na obiekt zdarzenia zmiany rozmiaru
+ */
 void TrajectoryWidget::resizeEvent(QResizeEvent *event)
 {
     QWidget::resizeEvent(event);

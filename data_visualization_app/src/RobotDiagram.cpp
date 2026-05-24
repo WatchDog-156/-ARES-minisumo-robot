@@ -84,8 +84,10 @@ RobotDiagram::RobotDiagram(QWidget *parent)
 
     ui->mainBody->setStyleSheet("QWidget#mainBody { background-color: #87CEEB; }");
     ui->Motors->setContentsMargins(4, 4, 4, 12);
-    ui->verticalLayout->setContentsMargins(30, 0, 30, 20);
+    ui->verticalLayout->setContentsMargins(0, 0, 0, 0);
+    
     ui->verticalLayout->setSpacing(0);
+    
 
 
         const QString lineStyle =
@@ -118,12 +120,12 @@ RobotDiagram::RobotDiagram(QWidget *parent)
         "  color: white;"
         "}";
  
-    ui->MotorL->setFixedSize(80, 60);
+    ui->MotorL->setFixedSize(85, 60);
     ui->MotorL->setAlignment(Qt::AlignCenter);
     ui->MotorL->setStyleSheet(motorStyle);
     ui->MotorL->setText("0 %");
  
-    ui->MotorR->setFixedSize(80, 60);
+    ui->MotorR->setFixedSize(85, 60);
     ui->MotorR->setAlignment(Qt::AlignCenter);
     ui->MotorR->setStyleSheet(motorStyle);
     ui->MotorR->setText("0 %");
@@ -133,8 +135,8 @@ RobotDiagram::RobotDiagram(QWidget *parent)
 
     m_arrowL = ui->ArrowL;
     m_arrowR = ui->ArrowR;
-    m_arrowL->setFixedSize(50, 60);
-    m_arrowR->setFixedSize(50, 60);
+    m_arrowL->setFixedSize(60, 60);
+    m_arrowR->setFixedSize(60, 60);
 
 
 }
