@@ -49,8 +49,8 @@ void TofConeWidget::paintEvent(QPaintEvent *)
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
 
-    const double maxLength = height() * 0.65;
-    const double halfAngle = 20.0;
+    const double maxLength = height() * 0.92;
+    const double halfAngle = 12.0;
     double ratio = qBound(0.0, m_distance / 800.0, 1.0);
     const double coneLength = maxLength * (0.10 + 0.90 * ratio);
 
