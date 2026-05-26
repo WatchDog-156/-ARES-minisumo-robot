@@ -100,12 +100,12 @@ RobotDiagram::RobotDiagram(QWidget *parent)
         "  color: #1a3300;"
         "}";
  
-    ui->LineL->setFixedSize(60, 38);
+    ui->LineL->setFixedSize(100, 38);
     ui->LineL->setAlignment(Qt::AlignCenter);
     ui->LineL->setStyleSheet(lineStyle);
     ui->LineL->setText("0");
  
-    ui->LineR->setFixedSize(60, 38);
+    ui->LineR->setFixedSize(100, 38);
     ui->LineR->setAlignment(Qt::AlignCenter);
     ui->LineR->setStyleSheet(lineStyle);
     ui->LineR->setText("0");
@@ -120,12 +120,12 @@ RobotDiagram::RobotDiagram(QWidget *parent)
         "  color: white;"
         "}";
  
-    ui->MotorL->setFixedSize(70, 38);
+    ui->MotorL->setFixedSize(100, 38);
     ui->MotorL->setAlignment(Qt::AlignCenter);
     ui->MotorL->setStyleSheet(motorStyle);
     ui->MotorL->setText("0 %");
  
-    ui->MotorR->setFixedSize(70, 38);
+    ui->MotorR->setFixedSize(100, 38);
     ui->MotorR->setAlignment(Qt::AlignCenter);
     ui->MotorR->setStyleSheet(motorStyle);
     ui->MotorR->setText("0 %");
@@ -135,8 +135,8 @@ RobotDiagram::RobotDiagram(QWidget *parent)
 
     m_arrowL = ui->ArrowL;
     m_arrowR = ui->ArrowR;
-    m_arrowL->setFixedSize(36, 42);
-    m_arrowR->setFixedSize(36, 42);
+    m_arrowL->setFixedSize(70, 42);
+    m_arrowR->setFixedSize(70, 42);
 
 
 }
