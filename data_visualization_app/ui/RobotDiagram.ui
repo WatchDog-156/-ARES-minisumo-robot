@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>496</width>
-    <height>300</height>
+    <width>799</width>
+    <height>527</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -25,6 +25,18 @@ border-radius: 16px;</string>
      </item>
      <item>
       <widget class="QWidget" name="distance_sensors" native="true">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>0</height>
+        </size>
+       </property>
        <layout class="QHBoxLayout" name="horizontalLayout">
         <item>
          <widget class="QLabel" name="Tof1">
@@ -65,6 +77,18 @@ border-radius: 16px;</string>
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>90</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>90</height>
+        </size>
+       </property>
        <layout class="QVBoxLayout" name="verticalLayout_3">
         <item>
          <layout class="QHBoxLayout" name="Line_Sensors">
@@ -75,7 +99,7 @@ border-radius: 16px;</string>
 border: 3px solid rgb(60, 140, 10);
 border-radius: 8px;
 color: rgb(20, 60, 0);
-font-size: 20px;
+font-size: 11px;
 font-weight: bold;
 padding: 4px 8px;</string>
             </property>
@@ -91,7 +115,7 @@ padding: 4px 8px;</string>
 border: 3px solid rgb(60, 140, 10);
 border-radius: 8px;
 color: rgb(20, 60, 0);
-font-size: 20px;
+font-size: 11px;
 font-weight: bold;
 padding: 4px 8px;</string>
             </property>
@@ -108,7 +132,7 @@ padding: 4px 8px;</string>
            <widget class="QLabel" name="MotorL">
             <property name="styleSheet">
              <string notr="true">color: white;
-font-size: 18px;
+font-size: 11px;
 font-weight: bold;
 border: 4px solid black;
 border-radius: 14px;
@@ -144,7 +168,7 @@ padding: 4px 10px;</string>
            <widget class="QLabel" name="MotorR">
             <property name="styleSheet">
              <string notr="true">color: white;
-font-size: 18px;
+font-size: 11px;
 font-weight: bold;
 border: 4px solid black;
 border-radius: 14px;
@@ -160,6 +184,22 @@ padding: 4px 10px;</string>
         </item>
        </layout>
       </widget>
+     </item>
+     <item>
+      <spacer name="verticalSpacer">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>60</height>
+        </size>
+       </property>
+      </spacer>
      </item>
     </layout>
    </item>

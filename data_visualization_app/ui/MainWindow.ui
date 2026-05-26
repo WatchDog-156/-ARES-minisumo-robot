@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>889</width>
+    <width>907</width>
     <height>675</height>
    </rect>
   </property>
@@ -55,7 +55,7 @@ QWidget#centralwidget {
                 </size>
                </property>
                <property name="currentIndex">
-                <number>1</number>
+                <number>0</number>
                </property>
                <widget class="QWidget" name="Robot"/>
                <widget class="QWidget" name="Trajectory"/>
@@ -583,6 +583,9 @@ QPushButton:pressed {
         </property>
         <item>
          <spacer name="horizontalSpacer_2">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
           <property name="sizeType">
            <enum>QSizePolicy::Fixed</enum>
           </property>
@@ -626,6 +629,9 @@ font-weight: bold;</string>
         </item>
         <item>
          <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
           <property name="sizeType">
            <enum>QSizePolicy::Fixed</enum>
           </property>
@@ -671,6 +677,9 @@ font-weight: bold;
         </item>
         <item>
          <spacer name="horizontalSpacer_3">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
           <property name="sizeType">
            <enum>QSizePolicy::Fixed</enum>
           </property>
@@ -720,6 +729,9 @@ font-weight: bold;</string>
         </item>
         <item>
          <spacer name="horizontalSpacer_7">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
           <property name="sizeType">
            <enum>QSizePolicy::Fixed</enum>
           </property>
@@ -769,6 +781,9 @@ font-weight: bold;</string>
         </item>
         <item>
          <spacer name="horizontalSpacer_4">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
           <property name="sizeType">
            <enum>QSizePolicy::Fixed</enum>
           </property>
@@ -819,6 +834,9 @@ font-weight: bold;</string>
         </item>
         <item>
          <spacer name="horizontalSpacer_5">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
           <property name="sizeType">
            <enum>QSizePolicy::Fixed</enum>
           </property>
@@ -877,6 +895,9 @@ QPushButton:disabled {
         </item>
         <item>
          <spacer name="horizontalSpacer_6">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
           <property name="sizeType">
            <enum>QSizePolicy::Fixed</enum>
           </property>

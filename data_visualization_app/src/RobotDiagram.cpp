@@ -39,10 +39,10 @@ RobotDiagram::RobotDiagram(QWidget *parent)
     m_cone3 = new TofConeWidget(this);
     m_cone4 = new TofConeWidget(this);
  
-    m_cone1->setData(800, -20.0);
+    m_cone1->setData(800, -15.0);
     m_cone2->setData(800, 0.0);
     m_cone3->setData(800, 0.0);
-    m_cone4->setData(800, +20.0);
+    m_cone4->setData(800, +15.0);
 
     std::function<RotatedLabel*(double)> makeTofLabel = [this](double angle) -> RotatedLabel* {
         RotatedLabel *tof = new RotatedLabel(this);
@@ -84,8 +84,10 @@ RobotDiagram::RobotDiagram(QWidget *parent)
 
     ui->mainBody->setStyleSheet("QWidget#mainBody { background-color: #87CEEB; }");
     ui->Motors->setContentsMargins(4, 4, 4, 12);
-    ui->verticalLayout->setContentsMargins(30, 0, 30, 20);
+    ui->verticalLayout->setContentsMargins(0, 0, 0, 0);
+    
     ui->verticalLayout->setSpacing(0);
+    
 
 
         const QString lineStyle =
@@ -98,12 +100,12 @@ RobotDiagram::RobotDiagram(QWidget *parent)
         "  color: #1a3300;"
         "}";
  
-    ui->LineL->setFixedSize(80, 44);
+    ui->LineL->setFixedSize(60, 38);
     ui->LineL->setAlignment(Qt::AlignCenter);
     ui->LineL->setStyleSheet(lineStyle);
     ui->LineL->setText("0");
  
-    ui->LineR->setFixedSize(80, 44);
+    ui->LineR->setFixedSize(60, 38);
     ui->LineR->setAlignment(Qt::AlignCenter);
     ui->LineR->setStyleSheet(lineStyle);
     ui->LineR->setText("0");
@@ -118,23 +120,23 @@ RobotDiagram::RobotDiagram(QWidget *parent)
         "  color: white;"
         "}";
  
-    ui->MotorL->setFixedSize(80, 60);
+    ui->MotorL->setFixedSize(70, 38);
     ui->MotorL->setAlignment(Qt::AlignCenter);
     ui->MotorL->setStyleSheet(motorStyle);
     ui->MotorL->setText("0 %");
  
-    ui->MotorR->setFixedSize(80, 60);
+    ui->MotorR->setFixedSize(70, 38);
     ui->MotorR->setAlignment(Qt::AlignCenter);
     ui->MotorR->setStyleSheet(motorStyle);
     ui->MotorR->setText("0 %");
  
-    ui->Motors->setContentsMargins(4, 0, 4, 4);
-    ui->Motors->setSpacing(6);
+    ui->Motors->setContentsMargins(4, 0, 4, 0);
+    ui->Motors->setSpacing(4);
 
     m_arrowL = ui->ArrowL;
     m_arrowR = ui->ArrowR;
-    m_arrowL->setFixedSize(50, 60);
-    m_arrowR->setFixedSize(50, 60);
+    m_arrowL->setFixedSize(36, 42);
+    m_arrowR->setFixedSize(36, 42);
 
 
 }
