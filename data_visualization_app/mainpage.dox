@@ -1,0 +1,93 @@
+/**
+ * @mainpage Projekt ARES – Autonomiczny Robot Elektroniczny Sumo
+ *
+ * @section intro_sec Wprowadzenie
+ * Projekt **ARES** obejmuje wykonanie autonomicznego robota mobilnego klasy **MiniSumo** oraz dedykowanej aplikacji okienkowej **Panel Danych Wizualnych ARES** napisanej w środowisku Qt. 
+ * Robot został zaprojektowany do rywalizacji na arenie zgodnej z regulaminem *Robotic Arena*. Jego głównym celem jest lokalizacja przeciwnika, szybkie doprowadzenie do starcia i wypchnięcie go poza krawędź ringu, przy jednoczesnym autonomicznym unikaniu białej linii.
+ *
+ * *Projekt realizowany w ramach przedmiotów: Sterowniki Robotów oraz Wizualizacja Danych Sensorycznych.*
+ *
+ * ---
+ *
+ * @section arch_sec Architektura Systemu
+ * System sterowania i wizualizacji robota ARES dzieli się na trzy główne warstwy:
+ * 1. **Warstwa sprzętowa:** Mikrokontroler, czujniki krawędzi oraz odległości, silniki, układy wykonawcze i zasilanie.
+ * 2. **Warstwa sterowania (Firmware):** Autonomiczny program uruchomiony na Raspberry Pi Pico 2 WH, realizujący maszynę stanów walki.
+ * 3. **Warstwa wizualizacji i komunikacji (Aplikacja Qt):** Panel PC łączący się przez Bluetooth Low Energy (BLE), służący do monitorowania sensorów w czasie rzeczywistym i debugowania.
+ *
+ * ---
+ *
+ * @section hw_sec Specyfikacja Sprzętowa i Peryferia
+ * Sercem robota jest mikrokontroler **Raspberry Pi Pico 2 WH** (układ RP2350, ARM Cortex M33).
+ *
+ * @subsection pins_sec Konfiguracja wyprowadzeń GPIO
+ * | Pin | Tryb pracy | Funkcja |
+ * |:---:|------------|---------|
+ * | **1** | USART0 TX | Wysyłanie danych Bluetooth |
+ * | **2** | USART0 RX | Odbieranie danych Bluetooth |
+ * | **10**| GPIO_Output| Silnik lewy – kierunek "do przodu" |
+ * | **11**| GPIO_Output| Silnik lewy – kierunek "do tyłu" |
+ * | **12**| PWM | Silnik lewy – sygnał prędkości PWM |
+ * | **14**| PWM | Silnik prawy – sygnał prędkości PWM |
+ * | **15**| GPIO_Output| Silnik prawy – kierunek "do tyłu" |
+ * | **16**| GPIO_Output| Silnik prawy – kierunek "do przodu" |
+ * | **19**| GPIO_Input | Start walki (przycisk / moduł startowy) |
+ * | **20**| GPIO_Input | Kill (koniec walki / stop awaryjny) |
+ * | **21-25**| GPIO_Output| Piny XSHUT 1-4 do sekwencyjnego adresowania czujników VL53L0X |
+ * | **26**| I2C0 SDA | Dane z czujników odległości IR (ToF) |
+ * | **27**| I2C0 SCL | Zegar magistrali I2C dla czujników odległości |
+ * | **31**| ADC_IN | Prawy fototranzystorowy czujnik linii |
+ * | **32**| ADC_IN | Lewy fototranzystorowy czujnik linii |
+ *
+ * @subsection sub_hw_components Komponenty wykonawcze i pomiarowe
+ * - **Czujniki odległości (4 szt.):** VL53L0X (ToF, zasięg do 200 cm, interfejs I2C). Rozmieszczone jako 2 przednie i 2 skośne.
+ * - **Czujniki krawędzi ringu:** KTIR0711S (odbiciowe, wyjście analogowe ADC 12-bit).
+ * - **Sterownik silników:** TB6612FNG (prąd ciągły 1.2A na kanał, sterowanie kierunkiem + PWM).
+ * - **Napęd:** 2x Silniki DC N20-BT37 z przekładnią 210:1 (140 RPM, moment 3.6 kg·cm).
+ * - **System ASS (Anti-Sumo System):** 2x serwomechanizmy MG90S Mikro rozkładające białe ekrany w celu zmylenia czujników przeciwnika.
+ * - **Moduł startowy:** Urządzenie zgodne z wymogami zawodów, zapobiegające falstartom (sterowane zdalnie przez sędziego).
+ *
+ * ---
+ *
+ * @section fw_sec Logika i Oprogramowanie Robota
+ * Algorytm robota zaimplementowany jest w postaci maszyny stanów, która odpowiada za autonomiczny cykl walki:
+ * - **Stan START:** Inicjalizacja peryferiów (I2C, ADC, PWM), sekwencyjne nadawanie adresów I2C dla czujników VL53L0X za pomocą linii XSHUT, kalibracja czujników.
+ * - **Stan WALKA:** Aktywowany sygnałem z modułu startowego (piny logiczne w stanie 1,1). Robot przetwarza odczyty odległości i linii, realizując wybraną strategię walki. Następuje również opuszczenie skrzydeł systemu ASS za pomocą serwomechanizmów (PWM 50Hz). Prędkość silników jest skalowana w przedziale [0-100%].
+ * - **Stan KONIEC:** Zatrzymanie silników (stan STOP/Luz lub Hamulec) po otrzymaniu sygnału zatrzymania ze startera (piny w stanie 0,0).
+ *
+ * ---
+ *
+ * @section app_sec Panel Danych Wizualnych (Aplikacja PC)
+ * Do monitorowania pracy robota w czasie rzeczywistym służy dedykowana aplikacja okienkowa napisana w frameworku **Qt**.
+ * * @subsection app_features Główne funkcjonalności panelu:
+ * - **Wizualizacja ROBOT:** Interaktywny widok prezentujący dane z sensorów odległości w formie kolorowych stożków o zmiennej długości oraz wektory pracy silników.
+ * - **Wizualizacja ROAD:** Śledzenie i rysowanie przebytej ścieżki robota na wirtualnej siatce o wymiarach 1x1 m.
+ * - **Wykresy w czasie rzeczywistym:** Dynamiczne wykresy przebiegu danych dla czujników odległości (TOF) oraz czujników odbiciowych linii (LINE DETECTORS).
+ * - **Terminal i Logi (LOG):** Podgląd surowych danych i komunikatów debugujących wysyłanych z robota.
+ * - **Zdalne sterowanie:** Możliwość manualnego sterowania ruchem robota za pomocą przycisków kierunkowych lub własnych komend tekstowych.
+ *
+ * ---
+ *
+ * @section comm_sec Protokół Komunikacyjny
+ * Komunikacja bezprzewodowa realizowana jest poprzez standard **Bluetooth Low Energy (BLE)** z wykorzystaniem profilu **Nordic UART Service (NUS)**.
+ * * - **UUID Usługi:** `6E400001-B5A3-F393-E0A9-E50E24DCCA9E`
+ * - **Charakterystyka TX:** `6E400002-B5A3-F393-E0A9-E50E24DCCA9E`
+ * - **Charakterystyka RX:** `6E400003-B5A3-F393-E0A9-E50E24DCCA9E`
+ *
+ * @subsection frame_sec Struktura Ramki Telemetrycznej
+ * Robot nadaje dane cyklicznie w postaci ciągu znaków ASCII, gdzie sekcje są rozdzielone spacjami:
+ * @code
+ * LINE a a IR b b b b MOTOR c c
+ * @endcode
+ * * **Zakresy przesyłanych wartości:**
+ * - `a` (czujniki linii ADC): `0` - `4095`
+ * - `b` (czujniki odległości ToF [mm]): `0` - `800`
+ * - `c` (wypełnienie PWM silników [%]): `-100` - `100` (wartości ujemne oznaczają jazdę wstecz)
+ * * Integrity danych jest zapewnione sprzętowo przez sumy kontrolne CRC w warstwie BLE oraz programowo poprzez walidację składni ASCII w aplikacji Qt.
+ *
+ * ---
+ *
+ * @section author_sec Autorzy projektu
+ * - **Jakub BORSUKIEWICZ**
+ * - **Jan FARBOTKO**
+ */
