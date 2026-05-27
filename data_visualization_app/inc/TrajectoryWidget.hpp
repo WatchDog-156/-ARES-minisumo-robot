@@ -39,7 +39,7 @@ private:
     int m_count = 0; //ilos punktow aktualana
 
     const double m_wheelBase = 0.062; //rozstaw kol [m]
-    const double m_vMax = 0.3; //max predkosc [m/s]
+    const double m_vMax = 0.11; //max predkosc [m/s]
 
     //skalowanie widoku
     double m_scale = 300.0; //ilosc pikseli na metr
