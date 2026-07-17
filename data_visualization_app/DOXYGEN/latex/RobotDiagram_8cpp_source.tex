@@ -1,0 +1,176 @@
+\doxysection{Robot\+Diagram.\+cpp}
+\hypertarget{RobotDiagram_8cpp_source}{}\label{RobotDiagram_8cpp_source}\index{RobotDiagram.cpp@{RobotDiagram.cpp}}
+\mbox{\hyperlink{RobotDiagram_8cpp}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{RobotDiagram_8hpp}{RobotDiagram.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ui__RobotDiagram_8h}{ui\_RobotDiagram.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <QHBoxLayout>}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00022}\mbox{\hyperlink{classRobotDiagram_aa040d11f901d3e083a3120d339391759}{00022}}\ \mbox{\hyperlink{classRobotDiagram_aa040d11f901d3e083a3120d339391759}{RobotDiagram::RobotDiagram}}(QWidget\ *parent)}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00023}00023\ \ \ \ \ :\ QWidget(parent)}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00024}00024\ \ \ \ \ ,\ ui(new\ \mbox{\hyperlink{namespaceUi}{Ui}}::\mbox{\hyperlink{classRobotDiagram}{RobotDiagram}})}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00025}00025\ \{}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00026}00026\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ad5f71aed1de2e5afc92c1dfc5e089b9d}{setupUi}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00028}00028\ \ \ \ \ this-\/>setStyleSheet(\textcolor{stringliteral}{"{}QWidget\#RobotDiagram\ \{\ background-\/color:\ \#2b2b2b;\ \}"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00029}00029\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00030}00030\ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00031}00031\ \ \ \ \ QHBoxLayout\ *conesLayout\ =\ \textcolor{keyword}{new}\ QHBoxLayout(\mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a5a14ee833cf4c14590096ce88f7ae393}{cones}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00032}00032\ \ \ \ \ conesLayout-\/>setContentsMargins(0,\ 0,\ 0,\ 0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00033}00033\ \ \ \ \ conesLayout-\/>setSpacing(0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00037}00037\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a4c75c860b8f4ea5ce1e3c07e73af9881}{m\_cone1}}\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classTofConeWidget}{TofConeWidget}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00038}00038\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a51f8df2fbe6372491d5abd7153a0591d}{m\_cone2}}\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classTofConeWidget}{TofConeWidget}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00039}00039\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_ac6c88127b81c590a6ffb71cbe7ebaca9}{m\_cone3}}\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classTofConeWidget}{TofConeWidget}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00040}00040\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a51c03401381772a055ec6b408afae921}{m\_cone4}}\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classTofConeWidget}{TofConeWidget}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00041}00041\ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00042}00042\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a4c75c860b8f4ea5ce1e3c07e73af9881}{m\_cone1}}-\/>\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(800,\ -\/15.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00043}00043\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a51f8df2fbe6372491d5abd7153a0591d}{m\_cone2}}-\/>\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(800,\ 0.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00044}00044\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_ac6c88127b81c590a6ffb71cbe7ebaca9}{m\_cone3}}-\/>\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(800,\ 0.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00045}00045\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a51c03401381772a055ec6b408afae921}{m\_cone4}}-\/>\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(800,\ +15.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00047}00047\ \ \ \ \ std::function<\mbox{\hyperlink{classRotatedLabel}{RotatedLabel}}*(double)>\ makeTofLabel\ =\ [\textcolor{keyword}{this}](\textcolor{keywordtype}{double}\ angle)\ -\/>\ \mbox{\hyperlink{classRotatedLabel}{RotatedLabel}}*\ \{}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRotatedLabel}{RotatedLabel}}\ *tof\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classRotatedLabel}{RotatedLabel}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ tof-\/>\mbox{\hyperlink{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}{setText}}(\textcolor{stringliteral}{"{}800\ mm"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ tof-\/>\mbox{\hyperlink{classRotatedLabel_a5fbeb9217720cf837bc0f56b8a2ea616}{setAngle}}(angle);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ tof;}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00052}00052\ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00054}00054\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a477be5f6770537e395b41eca1dc82473}{m\_labelTof1}}\ =\ makeTofLabel(-\/20.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00055}00055\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_adb44f787ce78ea3650a5733be404c1f3}{m\_labelTof2}}\ =\ makeTofLabel(0.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00056}00056\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_ae7394f51bb07cce442834f6a814a2236}{m\_labelTof3}}\ =\ makeTofLabel(0.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00057}00057\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a93f1a8ea2f58a5b2bc93536714581302}{m\_labelTof4}}\ =\ makeTofLabel(+20.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00059}00059\ \ \ \ \ std::function<QVBoxLayout*(\mbox{\hyperlink{classTofConeWidget}{TofConeWidget}}*,\ \mbox{\hyperlink{classRotatedLabel}{RotatedLabel}}*)>\ makePair\ =\ [\textcolor{keyword}{this}](\mbox{\hyperlink{classTofConeWidget}{TofConeWidget}}\ *cone,\ \mbox{\hyperlink{classRotatedLabel}{RotatedLabel}}\ *lbl)\ -\/>\ QVBoxLayout*\ \{}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00060}00060\ \ \ \ \ QVBoxLayout\ *v\ =\ \textcolor{keyword}{new}\ QVBoxLayout();}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00061}00061\ \ \ \ \ v-\/>setContentsMargins(0,\ 0,\ 0,\ 0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00062}00062\ \ \ \ \ v-\/>setSpacing(0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00064}00064\ \ \ \ \ v-\/>addWidget(cone,\ 1);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00066}00066\ \ \ \ \ QWidget\ *lblContainer\ =\ \textcolor{keyword}{new}\ QWidget(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00067}00067\ \ \ \ \ lblContainer-\/>setStyleSheet(\textcolor{stringliteral}{"{}background-\/color:\ \#2255AA;"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00068}00068\ \ \ \ \ QHBoxLayout\ *lh\ =\ \textcolor{keyword}{new}\ QHBoxLayout(lblContainer);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00069}00069\ \ \ \ \ lh-\/>setContentsMargins(0,\ 0,\ 0,\ 0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00070}00070\ \ \ \ \ lh-\/>addWidget(lbl,\ 0,\ Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00072}00072\ \ \ \ \ v-\/>addWidget(lblContainer,\ 0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{return}\ v;}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00074}00074\ \};}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00077}00077\ \ \ \ \ conesLayout-\/>addLayout(makePair(\mbox{\hyperlink{classRobotDiagram_a4c75c860b8f4ea5ce1e3c07e73af9881}{m\_cone1}},\ \mbox{\hyperlink{classRobotDiagram_a477be5f6770537e395b41eca1dc82473}{m\_labelTof1}}));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00078}00078\ \ \ \ \ conesLayout-\/>addLayout(makePair(\mbox{\hyperlink{classRobotDiagram_a51f8df2fbe6372491d5abd7153a0591d}{m\_cone2}},\ \mbox{\hyperlink{classRobotDiagram_adb44f787ce78ea3650a5733be404c1f3}{m\_labelTof2}}));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00079}00079\ \ \ \ \ conesLayout-\/>addLayout(makePair(\mbox{\hyperlink{classRobotDiagram_ac6c88127b81c590a6ffb71cbe7ebaca9}{m\_cone3}},\ \mbox{\hyperlink{classRobotDiagram_ae7394f51bb07cce442834f6a814a2236}{m\_labelTof3}}));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00080}00080\ \ \ \ \ conesLayout-\/>addLayout(makePair(\mbox{\hyperlink{classRobotDiagram_a51c03401381772a055ec6b408afae921}{m\_cone4}},\ \mbox{\hyperlink{classRobotDiagram_a93f1a8ea2f58a5b2bc93536714581302}{m\_labelTof4}}));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00082}00082\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a31762f99ae6d63db433d253a2246c121}{distance\_sensors}}-\/>setVisible(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00083}00083\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a31762f99ae6d63db433d253a2246c121}{distance\_sensors}}-\/>setFixedHeight(0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00085}00085\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a6c162751ce55acc96eba6c969eb2360e}{mainBody}}-\/>setStyleSheet(\textcolor{stringliteral}{"{}QWidget\#mainBody\ \{\ background-\/color:\ \#87CEEB;\ \}"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00086}00086\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a6583f7fa5e6898c22045166b593c89b5}{Motors}}-\/>setContentsMargins(4,\ 4,\ 4,\ 12);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00087}00087\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ac1f1ef0c8565e329d8c69a82fb8a832c}{verticalLayout}}-\/>setContentsMargins(0,\ 0,\ 0,\ 0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00088}00088\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00089}00089\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ac1f1ef0c8565e329d8c69a82fb8a832c}{verticalLayout}}-\/>setSpacing(0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00090}00090\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ lineStyle\ =}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00094}00094\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QLabel\ \{"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00095}00095\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ background-\/color:\ \#55CC00;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00096}00096\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ border:\ 2px\ solid\ \#336600;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ border-\/radius:\ 6px;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ font-\/size:\ 13px;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ font-\/weight:\ bold;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00100}00100\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ color:\ \#1a3300;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\}"{}};}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00102}00102\ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00103}00103\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ac4fe5878618adb14273caea8ac1900e1}{LineL}}-\/>setFixedSize(100,\ 38);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00104}00104\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ac4fe5878618adb14273caea8ac1900e1}{LineL}}-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00105}00105\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ac4fe5878618adb14273caea8ac1900e1}{LineL}}-\/>setStyleSheet(lineStyle);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00106}00106\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ac4fe5878618adb14273caea8ac1900e1}{LineL}}-\/>setText(\textcolor{stringliteral}{"{}0"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00107}00107\ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00108}00108\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_accfb5327717dbeb93008095cf05e476d}{LineR}}-\/>setFixedSize(100,\ 38);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00109}00109\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_accfb5327717dbeb93008095cf05e476d}{LineR}}-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00110}00110\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_accfb5327717dbeb93008095cf05e476d}{LineR}}-\/>setStyleSheet(lineStyle);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00111}00111\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_accfb5327717dbeb93008095cf05e476d}{LineR}}-\/>setText(\textcolor{stringliteral}{"{}0"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ motorStyle\ =}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00114}00114\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}QLabel\ \{"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00115}00115\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ background-\/color:\ \#1a2a4a;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ border:\ 2px\ solid\ \#0a0a0a;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ border-\/radius:\ 10px;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00118}00118\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ font-\/size:\ 14px;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ font-\/weight:\ bold;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ color:\ white;"{}}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\}"{}};}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00122}00122\ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00123}00123\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a1bf70c3357c140bbbed61bd032902c53}{MotorL}}-\/>setFixedSize(100,\ 38);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00124}00124\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a1bf70c3357c140bbbed61bd032902c53}{MotorL}}-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00125}00125\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a1bf70c3357c140bbbed61bd032902c53}{MotorL}}-\/>setStyleSheet(motorStyle);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00126}00126\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a1bf70c3357c140bbbed61bd032902c53}{MotorL}}-\/>setText(\textcolor{stringliteral}{"{}0\ \%"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00127}00127\ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00128}00128\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a8573c02f4b5b9f18e58d85c798374d02}{MotorR}}-\/>setFixedSize(100,\ 38);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00129}00129\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a8573c02f4b5b9f18e58d85c798374d02}{MotorR}}-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00130}00130\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a8573c02f4b5b9f18e58d85c798374d02}{MotorR}}-\/>setStyleSheet(motorStyle);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00131}00131\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a8573c02f4b5b9f18e58d85c798374d02}{MotorR}}-\/>setText(\textcolor{stringliteral}{"{}0\ \%"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00132}00132\ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00133}00133\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a6583f7fa5e6898c22045166b593c89b5}{Motors}}-\/>setContentsMargins(4,\ 0,\ 4,\ 0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00134}00134\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a6583f7fa5e6898c22045166b593c89b5}{Motors}}-\/>setSpacing(4);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00136}00136\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_adfff2a54419137e47f9d2414729e6f00}{m\_arrowL}}\ =\ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_aa93acf9f26915a974996e8107497dba5}{ArrowL}};}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00137}00137\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a8c18724f107fad3e96f0d9301f1eb68c}{m\_arrowR}}\ =\ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_adcb61669dca7b77da60a6fad60bad67e}{ArrowR}};}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00138}00138\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_adfff2a54419137e47f9d2414729e6f00}{m\_arrowL}}-\/>setFixedSize(70,\ 42);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00139}00139\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a8c18724f107fad3e96f0d9301f1eb68c}{m\_arrowR}}-\/>setFixedSize(70,\ 42);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00140}00140\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00142}00142\ \}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00148}\mbox{\hyperlink{classRobotDiagram_a51ff424e0a185cac69d3c6ac1466b103}{00148}}\ \mbox{\hyperlink{classRobotDiagram_a51ff424e0a185cac69d3c6ac1466b103}{RobotDiagram::\string~RobotDiagram}}()}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00149}00149\ \{}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00150}00150\ \ \ \ \ \textcolor{keyword}{delete}\ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}};}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00151}00151\ \}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00152}00152\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00167}\mbox{\hyperlink{classRobotDiagram_a243727621072239c2d55f6f4665b9e4b}{00167}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRobotDiagram_a243727621072239c2d55f6f4665b9e4b}{RobotDiagram::updateData}}(\textcolor{keywordtype}{int}\ MotorL,\ \textcolor{keywordtype}{int}\ MotorR,\ \textcolor{keywordtype}{int}\ LineL,\ \textcolor{keywordtype}{int}\ LineR,\ \textcolor{keywordtype}{int}\ tof1,\ \textcolor{keywordtype}{int}\ tof2,\ \textcolor{keywordtype}{int}\ tof3,\ \textcolor{keywordtype}{int}\ tof4)\{}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00168}00168\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a4c75c860b8f4ea5ce1e3c07e73af9881}{m\_cone1}}-\/>\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(tof1,\ -\/20.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00169}00169\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a51f8df2fbe6372491d5abd7153a0591d}{m\_cone2}}-\/>\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(tof2,\ 0.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00170}00170\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_ac6c88127b81c590a6ffb71cbe7ebaca9}{m\_cone3}}-\/>\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(tof3,\ 0.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00171}00171\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a51c03401381772a055ec6b408afae921}{m\_cone4}}-\/>\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(tof4,\ 20.0);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00172}00172\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00173}00173\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a477be5f6770537e395b41eca1dc82473}{m\_labelTof1}}-\/>\mbox{\hyperlink{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}{setText}}(QString(\textcolor{stringliteral}{"{}\%1\ mm"{}}).arg(tof1));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00174}00174\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_adb44f787ce78ea3650a5733be404c1f3}{m\_labelTof2}}-\/>\mbox{\hyperlink{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}{setText}}(QString(\textcolor{stringliteral}{"{}\%1\ mm"{}}).arg(tof2));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00175}00175\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_ae7394f51bb07cce442834f6a814a2236}{m\_labelTof3}}-\/>\mbox{\hyperlink{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}{setText}}(QString(\textcolor{stringliteral}{"{}\%1\ mm"{}}).arg(tof3));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00176}00176\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a93f1a8ea2f58a5b2bc93536714581302}{m\_labelTof4}}-\/>\mbox{\hyperlink{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}{setText}}(QString(\textcolor{stringliteral}{"{}\%1\ mm"{}}).arg(tof4));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00177}00177\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00178}00178\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_adfff2a54419137e47f9d2414729e6f00}{m\_arrowL}}-\/>\mbox{\hyperlink{classMotorArrowWidget_a61e0205a3d71ba41ea53dde6a0d70a34}{setSpeed}}(MotorL);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00179}00179\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a8c18724f107fad3e96f0d9301f1eb68c}{m\_arrowR}}-\/>\mbox{\hyperlink{classMotorArrowWidget_a61e0205a3d71ba41ea53dde6a0d70a34}{setSpeed}}(MotorR);}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00180}00180\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00181}00181\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a820d30920aebf713c98987997df38d35}{lastMotorL}}\ =\ MotorL;}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00182}00182\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_adb1a094907c2e11976f39003aca6b817}{lastMotorR}}\ =\ MotorR;}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00183}00183\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a2978c328b08f559b9a64f79b7b04abfb}{lastLineL}}\ =\ LineL;}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00184}00184\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_afaacd96014d87b935a2cba111dcbf1ed}{lastLineR}}\ =\ LineR;}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00185}00185\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00186}00186\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a7a2a259f439edcc1592ce42b30911fb2}{updateLabelsText}}();}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00187}00187\ \}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00188}00188\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00193}\mbox{\hyperlink{classRobotDiagram_a7a2a259f439edcc1592ce42b30911fb2}{00193}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRobotDiagram_a7a2a259f439edcc1592ce42b30911fb2}{RobotDiagram::updateLabelsText}}()\ \{}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00194}00194\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a1bf70c3357c140bbbed61bd032902c53}{MotorL}}-\/>setText(tr(\textcolor{stringliteral}{"{}Motor\ left:"{}})\ +\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}\ +\ QString::number(qAbs(\mbox{\hyperlink{classRobotDiagram_a820d30920aebf713c98987997df38d35}{lastMotorL}}))\ +\ \textcolor{stringliteral}{"{}\ \%"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00195}00195\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_a8573c02f4b5b9f18e58d85c798374d02}{MotorR}}-\/>setText(tr(\textcolor{stringliteral}{"{}Motor\ right:"{}})\ +\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}\ +\ QString::number(qAbs(\mbox{\hyperlink{classRobotDiagram_adb1a094907c2e11976f39003aca6b817}{lastMotorR}}))\ +\ \textcolor{stringliteral}{"{}\ \%"{}});}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00196}00196\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00197}00197\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ac4fe5878618adb14273caea8ac1900e1}{LineL}}-\/>setText(tr(\textcolor{stringliteral}{"{}Left\ line:"{}})\ +\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}\ +\ QString::number(\mbox{\hyperlink{classRobotDiagram_a2978c328b08f559b9a64f79b7b04abfb}{lastLineL}}));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00198}00198\ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_accfb5327717dbeb93008095cf05e476d}{LineR}}-\/>setText(tr(\textcolor{stringliteral}{"{}Right\ line:"{}})\ +\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}\ +\ QString::number(\mbox{\hyperlink{classRobotDiagram_afaacd96014d87b935a2cba111dcbf1ed}{lastLineR}}));}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00199}00199\ \}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00200}00200\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00208}\mbox{\hyperlink{classRobotDiagram_ad1f89243253e29ce894b716b3431b22b}{00208}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRobotDiagram_ad1f89243253e29ce894b716b3431b22b}{RobotDiagram::changeEvent}}(QEvent\ *event)\{}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00209}00209\ \ \ \ \ \textcolor{keywordflow}{if}(event-\/>type()\ ==\ QEvent::LanguageChange)\ \{}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00210}00210\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a6dc9239d4472eb6bb67dc0cca50c2a09}{ui}}-\/>\mbox{\hyperlink{classUi__RobotDiagram_ad39bf0e94af0dd06f50ab273cd7850b3}{retranslateUi}}(\textcolor{keyword}{this});\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00211}00211\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00212}00212\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRobotDiagram_a7a2a259f439edcc1592ce42b30911fb2}{updateLabelsText}}();}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00213}00213\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00214}00214\ \ \ \ \ QWidget::changeEvent(event);\ }
+\DoxyCodeLine{\Hypertarget{RobotDiagram_8cpp_source_l00215}00215\ \}}
+
+\end{DoxyCode}

@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['użytkownika_0',['Interfejs Użytkownika',['../md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README.html#autotoc_md8',1,'']]],
+  ['ui_1',['ui',['../classToFChart.html#a320318ae88c18844a98249ea24aa998c',1,'ToFChart::ui'],['../classRobotPicture.html#a5afb24ae63721486f6c6450a4bdd6e52',1,'RobotPicture::ui'],['../classRobotDiagram.html#a6dc9239d4472eb6bb67dc0cca50c2a09',1,'RobotDiagram::ui'],['../classMainWindow.html#a35466a70ed47252a0191168126a352a5',1,'MainWindow::ui'],['../namespaceUi.html',1,'Ui'],['../classLineChart.html#a07b5727fc6dfd9b7188cad9a232b73b9',1,'LineChart::ui'],['../classBluetoothScanner.html#acbbc09130c0cb8815957501fecc34425',1,'BluetoothScanner::ui'],['../classBluetoothLogger.html#a9963097f50f29e10abfde1a79efde251',1,'BluetoothLogger::ui']]],
+  ['ui_5fbluetoothlogger_2',['Ui_BluetoothLogger',['../classUi__BluetoothLogger.html',1,'']]],
+  ['ui_5fbluetoothlogger_2eh_3',['ui_BluetoothLogger.h',['../ui__BluetoothLogger_8h.html',1,'']]],
+  ['ui_5fbluetoothscanner_4',['Ui_BluetoothScanner',['../classUi__BluetoothScanner.html',1,'']]],
+  ['ui_5fbluetoothscanner_2eh_5',['ui_BluetoothScanner.h',['../ui__BluetoothScanner_8h.html',1,'']]],
+  ['ui_5flinechart_6',['Ui_LineChart',['../classUi__LineChart.html',1,'']]],
+  ['ui_5flinechart_2eh_7',['ui_LineChart.h',['../ui__LineChart_8h.html',1,'']]],
+  ['ui_5fmainwindow_8',['Ui_MainWindow',['../classUi__MainWindow.html',1,'']]],
+  ['ui_5fmainwindow_2eh_9',['ui_MainWindow.h',['../ui__MainWindow_8h.html',1,'']]],
+  ['ui_5frobotdiagram_10',['Ui_RobotDiagram',['../classUi__RobotDiagram.html',1,'']]],
+  ['ui_5frobotdiagram_2eh_11',['ui_RobotDiagram.h',['../ui__RobotDiagram_8h.html',1,'']]],
+  ['ui_5frobotpicture_12',['Ui_RobotPicture',['../classUi__RobotPicture.html',1,'']]],
+  ['ui_5frobotpicture_2eh_13',['ui_RobotPicture.h',['../ui__RobotPicture_8h.html',1,'']]],
+  ['ui_5ftofchart_14',['Ui_ToFChart',['../classUi__ToFChart.html',1,'']]],
+  ['ui_5ftofchart_2eh_15',['ui_TofChart.h',['../ui__TofChart_8h.html',1,'']]],
+  ['unix_16',['unix',['../moc__predefs_8h.html#a4e65214f450ef6326b96b52e6dd5714b',1,'moc_predefs.h']]],
+  ['update_17',['update',['../classTrajectoryWidget.html#a28baf0d6a4f4acab1da2873d0a1805c6',1,'TrajectoryWidget']]],
+  ['updatebuttonstates_18',['updateButtonStates',['../classMainWindow.html#a490239a224478ce8a88f42c9362e7c96',1,'MainWindow']]],
+  ['updatecharacteristicvalue_19',['updateCharacteristicValue',['../classBluetoothManager.html#ab77c1cefaba1ae07756be1c3a8aead7b',1,'BluetoothManager']]],
+  ['updatedata_20',['updateData',['../classRobotDiagram.html#a243727621072239c2d55f6f4665b9e4b',1,'RobotDiagram']]],
+  ['updatelabelstext_21',['updateLabelsText',['../classRobotDiagram.html#a7a2a259f439edcc1592ce42b30911fb2',1,'RobotDiagram']]]
+];

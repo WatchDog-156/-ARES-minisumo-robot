@@ -1,0 +1,24 @@
+digraph "RobotDiagram"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  Node1 [id="Node000001",label="RobotDiagram",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip=" "];
+  Node2 -> Node1 [id="edge11_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="QWidget",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",tooltip=" "];
+  Node3 -> Node1 [id="edge12_Node000001_Node000003",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=" ui",fontcolor="grey" ];
+  Node3 [id="Node000003",label="Ui::RobotDiagram",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classUi_1_1RobotDiagram.html",tooltip=" "];
+  Node4 -> Node3 [id="edge13_Node000003_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="Ui_RobotDiagram",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classUi__RobotDiagram.html",tooltip=" "];
+  Node5 -> Node4 [id="edge14_Node000004_Node000005",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=" ArrowL\nArrowR",fontcolor="grey" ];
+  Node5 [id="Node000005",label="MotorArrowWidget",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classMotorArrowWidget.html",tooltip=" "];
+  Node2 -> Node5 [id="edge15_Node000005_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 -> Node1 [id="edge16_Node000001_Node000005",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=" m_arrowL\nm_arrowR",fontcolor="grey" ];
+  Node6 -> Node1 [id="edge17_Node000001_Node000006",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=" m_labelTof1\nm_labelTof2\nm_labelTof3\nm_labelTof4",fontcolor="grey" ];
+  Node6 [id="Node000006",label="RotatedLabel",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classRotatedLabel.html",tooltip=" "];
+  Node2 -> Node6 [id="edge18_Node000006_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node7 -> Node1 [id="edge19_Node000001_Node000007",dir="back",color="darkorchid3",style="dashed",tooltip=" ",label=" m_cone1\nm_cone2\nm_cone3\nm_cone4",fontcolor="grey" ];
+  Node7 [id="Node000007",label="TofConeWidget",height=0.2,width=0.4,color="gray40", fillcolor="white", style="filled",URL="$classTofConeWidget.html",tooltip=" "];
+  Node2 -> Node7 [id="edge20_Node000007_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+}

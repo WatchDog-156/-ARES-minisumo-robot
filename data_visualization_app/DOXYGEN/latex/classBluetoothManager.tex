@@ -1,0 +1,418 @@
+\doxysection{Dokumentacja klasy Bluetooth\+Manager}
+\hypertarget{classBluetoothManager}{}\label{classBluetoothManager}\index{BluetoothManager@{BluetoothManager}}
+
+
+{\ttfamily \#include $<$Bluetooth\+Manager.\+hpp$>$}
+
+
+
+Diagram dziedziczenia dla Bluetooth\+Manager
+% FIG 0
+
+
+Diagram współpracy dla Bluetooth\+Manager\+:
+% FIG 1
+\doxysubsubsection*{Sygnały}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classBluetoothManager_a260c5488ce205bd126c2e615b3f43da1}{data\+Received}} (const QByte\+Array \&data)
+\item 
+void \mbox{\hyperlink{classBluetoothManager_adebf07d0798ba058399161c6154dd90c}{connection\+Status\+Changed}} (bool connected, QString message)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBluetoothManager_aa3244e3fe622a85f49c28336681b73e6}{Bluetooth\+Manager}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor nowego obiektu Bluetooth Manager. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classBluetoothManager_a6366682e9c6e7708f944935602f66eae}{\texorpdfstring{$\sim$}{\string~}\+Bluetooth\+Manager}} ()
+\begin{DoxyCompactList}\small\item\em Destruktor obiektu Bluetooth Manager. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBluetoothManager_ac74027d66489f5b68b8c0d2d1c38069d}{connect\+To\+Device}} (const QBluetooth\+Device\+Info \&device)
+\begin{DoxyCompactList}\small\item\em Zapoczątkowanie połączenie i wyszukanie serwisów. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBluetoothManager_ac899597a921b73a28d3f2d13beb8b8ca}{disconnect\+Device}} ()
+\begin{DoxyCompactList}\small\item\em Rozłączenie z połączonym urządzeniem Bluetooth. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBluetoothManager_a03fe6e39943d025b44a8ee7be0715a14}{write\+Data}} (const QString \&data)
+\begin{DoxyCompactList}\small\item\em Wysłanie wiadomości po Bluetooth. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Sloty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classBluetoothManager_a5fefc4935c797012389a819ca8cacefe}{service\+Discovered}} (const QBluetooth\+Uuid \&gatt)
+\begin{DoxyCompactList}\small\item\em Znajdowanie konkretnych serwisów. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBluetoothManager_a545c1a271b08397618d2fa28c688226c}{service\+State\+Changed}} (QLow\+Energy\+Service\+::\+Service\+State s)
+\begin{DoxyCompactList}\small\item\em Finalizuje połączenie Bluetooth. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBluetoothManager_ab77c1cefaba1ae07756be1c3a8aead7b}{update\+Characteristic\+Value}} (const QLow\+Energy\+Characteristic \&c, const QByte\+Array \&value)
+\begin{DoxyCompactList}\small\item\em Odbieranie przysłanych wiadomości. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+QLow\+Energy\+Controller \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}} = nullptr
+\item 
+QLow\+Energy\+Service \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}} = nullptr
+\item 
+QLow\+Energy\+Characteristic \mbox{\hyperlink{classBluetoothManager_ad1669c17dd522010130379f51043cfac}{write\+Characteristic}}
+\item 
+const QBluetooth\+Uuid \mbox{\hyperlink{classBluetoothManager_a871e9af5d86029281e9c1d95e1f396d3}{service\+Uuid}} = QBluetooth\+Uuid(QString("{}6E400001-\/B5\+A3-\/F393-\/E0\+A9-\/E50\+E24\+DCCA9\+E"{}))
+\item 
+const QBluetooth\+Uuid \mbox{\hyperlink{classBluetoothManager_a6eebb822a7de8a142b0ddb1bde6b537e}{char\+Write\+Uuid}} = QBluetooth\+Uuid(QString("{}\{6e400002-\/b5a3-\/f393-\/e0a9-\/e50e24dcca9e\}"{}))
+\item 
+const QBluetooth\+Uuid \mbox{\hyperlink{classBluetoothManager_ad342110835a10e4cf99bcaa9883ab0a7}{char\+Read\+Uuid}} = QBluetooth\+Uuid(QString("{}\{6e400003-\/b5a3-\/f393-\/e0a9-\/e50e24dcca9e\}"{}))
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8hpp_source_l00009}{9}} pliku \mbox{\hyperlink{BluetoothManager_8hpp_source}{Bluetooth\+Manager.\+hpp}}.
+
+
+
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classBluetoothManager_aa3244e3fe622a85f49c28336681b73e6}\label{classBluetoothManager_aa3244e3fe622a85f49c28336681b73e6} 
+\index{BluetoothManager@{BluetoothManager}!BluetoothManager@{BluetoothManager}}
+\index{BluetoothManager@{BluetoothManager}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{BluetoothManager()}{BluetoothManager()}}
+{\footnotesize\ttfamily Bluetooth\+Manager\+::\+Bluetooth\+Manager (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor nowego obiektu Bluetooth Manager. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em parent} & -\/ wskażnik na rodzica obiektu \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8cpp_source_l00018}{18}} pliku \mbox{\hyperlink{BluetoothManager_8cpp_source}{Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00018\ :\ QObject(parent)\ \{\}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothManager_a6366682e9c6e7708f944935602f66eae}\label{classBluetoothManager_a6366682e9c6e7708f944935602f66eae} 
+\index{BluetoothManager@{BluetoothManager}!````~BluetoothManager@{\texorpdfstring{$\sim$}{\string~}BluetoothManager}}
+\index{````~BluetoothManager@{\texorpdfstring{$\sim$}{\string~}BluetoothManager}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}BluetoothManager()}{\string~BluetoothManager()}}
+{\footnotesize\ttfamily Bluetooth\+Manager\+::\texorpdfstring{$\sim$}{\string~}\+Bluetooth\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destruktor obiektu Bluetooth Manager. 
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8cpp_source_l00024}{24}} pliku \mbox{\hyperlink{BluetoothManager_8cpp_source}{Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00024\ \{\ \mbox{\hyperlink{classBluetoothManager_ac899597a921b73a28d3f2d13beb8b8ca}{disconnectDevice}}();\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classBluetoothManager_adebf07d0798ba058399161c6154dd90c}\label{classBluetoothManager_adebf07d0798ba058399161c6154dd90c} 
+\index{BluetoothManager@{BluetoothManager}!connectionStatusChanged@{connectionStatusChanged}}
+\index{connectionStatusChanged@{connectionStatusChanged}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{connectionStatusChanged}{connectionStatusChanged}}
+{\footnotesize\ttfamily void Bluetooth\+Manager\+::connection\+Status\+Changed (\begin{DoxyParamCaption}\item[{bool}]{connected,  }\item[{QString}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{moc__BluetoothManager_8cpp_source_l00184}{184}} pliku \mbox{\hyperlink{moc__BluetoothManager_8cpp_source}{moc\+\_\+\+Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00185\ \{}
+\DoxyCodeLine{00186\ \ \ \ \ QMetaObject::activate<void>(\textcolor{keyword}{this},\ \&staticMetaObject,\ 1,\ \textcolor{keyword}{nullptr},\ \_t1,\ \_t2);}
+\DoxyCodeLine{00187\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothManager_ac74027d66489f5b68b8c0d2d1c38069d}\label{classBluetoothManager_ac74027d66489f5b68b8c0d2d1c38069d} 
+\index{BluetoothManager@{BluetoothManager}!connectToDevice@{connectToDevice}}
+\index{connectToDevice@{connectToDevice}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{connectToDevice()}{connectToDevice()}}
+{\footnotesize\ttfamily void Bluetooth\+Manager\+::connect\+To\+Device (\begin{DoxyParamCaption}\item[{const QBluetooth\+Device\+Info \&}]{device }\end{DoxyParamCaption})}
+
+
+
+Zapoczątkowanie połączenie i wyszukanie serwisów. 
+
+Funkcja zapoczątkowuje połączenie bluetooth z wybranym urządzeniem. Następuje połączenie oraz wyszukanie dostępnych serwisów 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em device} & -\/ dane o urządzeniu bluetooth, z którym następuje połączenie \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8cpp_source_l00033}{33}} pliku \mbox{\hyperlink{BluetoothManager_8cpp_source}{Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}})\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}}-\/>disconnectFromDevice();}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}}-\/>deleteLater();}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00038\ \ \ \ \ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}}\ =\ QLowEnergyController::createCentral(device,\ \textcolor{keyword}{this});}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ connect(\mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}},\ \&QLowEnergyController::connected,\ \textcolor{keyword}{this},\ [\textcolor{keyword}{this}]()\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ emit\ \mbox{\hyperlink{classBluetoothManager_adebf07d0798ba058399161c6154dd90c}{connectionStatusChanged}}(\textcolor{keyword}{true},\ \textcolor{stringliteral}{"{}Połączono.\ Szukanie\ serwisów..."{}});}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}}-\/>discoverServices();}
+\DoxyCodeLine{00045\ \ \ \ \ \});}
+\DoxyCodeLine{00046\ \ \ \ \ connect(\mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}},\ \&QLowEnergyController::serviceDiscovered,\ \textcolor{keyword}{this},\ \&\mbox{\hyperlink{classBluetoothManager_a5fefc4935c797012389a819ca8cacefe}{BluetoothManager::serviceDiscovered}});}
+\DoxyCodeLine{00047\ \ \ \ \ connect(\mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}},\ \&QLowEnergyController::disconnected,\ \textcolor{keyword}{this},\ [\textcolor{keyword}{this}]()\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ emit\ \mbox{\hyperlink{classBluetoothManager_adebf07d0798ba058399161c6154dd90c}{connectionStatusChanged}}(\textcolor{keyword}{false},\ \textcolor{stringliteral}{"{}Urządzenie\ rozłączone"{}});}
+\DoxyCodeLine{00049\ \ \ \ \ \});}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}}-\/>connectToDevice();}
+\DoxyCodeLine{00052\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothManager_a260c5488ce205bd126c2e615b3f43da1}\label{classBluetoothManager_a260c5488ce205bd126c2e615b3f43da1} 
+\index{BluetoothManager@{BluetoothManager}!dataReceived@{dataReceived}}
+\index{dataReceived@{dataReceived}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{dataReceived}{dataReceived}}
+{\footnotesize\ttfamily void Bluetooth\+Manager\+::data\+Received (\begin{DoxyParamCaption}\item[{const QByte\+Array \&}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{moc__BluetoothManager_8cpp_source_l00178}{178}} pliku \mbox{\hyperlink{moc__BluetoothManager_8cpp_source}{moc\+\_\+\+Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00179\ \{}
+\DoxyCodeLine{00180\ \ \ \ \ QMetaObject::activate<void>(\textcolor{keyword}{this},\ \&staticMetaObject,\ 0,\ \textcolor{keyword}{nullptr},\ \_t1);}
+\DoxyCodeLine{00181\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothManager_ac899597a921b73a28d3f2d13beb8b8ca}\label{classBluetoothManager_ac899597a921b73a28d3f2d13beb8b8ca} 
+\index{BluetoothManager@{BluetoothManager}!disconnectDevice@{disconnectDevice}}
+\index{disconnectDevice@{disconnectDevice}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{disconnectDevice()}{disconnectDevice()}}
+{\footnotesize\ttfamily void Bluetooth\+Manager\+::disconnect\+Device (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Rozłączenie z połączonym urządzeniem Bluetooth. 
+
+Funkcja powoduje rozłączenie się z aktualnie połączonym urządzeniem bluetooth 
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8cpp_source_l00129}{129}} pliku \mbox{\hyperlink{BluetoothManager_8cpp_source}{Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}})\ }
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}}-\/>disconnectFromDevice();}
+\DoxyCodeLine{00132\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothManager_a5fefc4935c797012389a819ca8cacefe}\label{classBluetoothManager_a5fefc4935c797012389a819ca8cacefe} 
+\index{BluetoothManager@{BluetoothManager}!serviceDiscovered@{serviceDiscovered}}
+\index{serviceDiscovered@{serviceDiscovered}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{serviceDiscovered}{serviceDiscovered}}
+{\footnotesize\ttfamily void Bluetooth\+Manager\+::service\+Discovered (\begin{DoxyParamCaption}\item[{const QBluetooth\+Uuid \&}]{gatt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+
+
+Znajdowanie konkretnych serwisów. 
+
+Slot, który zarządza znajdowaniem konkretnych serwisów 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em gatt} & -\/ identyfikator UUID usługi \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8cpp_source_l00060}{60}} pliku \mbox{\hyperlink{BluetoothManager_8cpp_source}{Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordflow}{if}\ (gatt\ ==\ \mbox{\hyperlink{classBluetoothManager_a871e9af5d86029281e9c1d95e1f396d3}{serviceUuid}})\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}}\ =\ \mbox{\hyperlink{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}{controller}}-\/>createServiceObject(gatt,\ \textcolor{keyword}{this});}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ connect(\mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}},\ \&QLowEnergyService::stateChanged,\ \textcolor{keyword}{this},\ \&\mbox{\hyperlink{classBluetoothManager_a545c1a271b08397618d2fa28c688226c}{BluetoothManager::serviceStateChanged}});}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ connect(\mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}},\ \&QLowEnergyService::characteristicChanged,\ \textcolor{keyword}{this},\ \&\mbox{\hyperlink{classBluetoothManager_ab77c1cefaba1ae07756be1c3a8aead7b}{BluetoothManager::updateCharacteristicValue}});}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}}-\/>discoverDetails();}
+\DoxyCodeLine{00068\ \ \ \ \ \}}
+\DoxyCodeLine{00069\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothManager_a545c1a271b08397618d2fa28c688226c}\label{classBluetoothManager_a545c1a271b08397618d2fa28c688226c} 
+\index{BluetoothManager@{BluetoothManager}!serviceStateChanged@{serviceStateChanged}}
+\index{serviceStateChanged@{serviceStateChanged}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{serviceStateChanged}{serviceStateChanged}}
+{\footnotesize\ttfamily void Bluetooth\+Manager\+::service\+State\+Changed (\begin{DoxyParamCaption}\item[{QLow\+Energy\+Service\+::\+Service\+State}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+
+
+Finalizuje połączenie Bluetooth. 
+
+Slot odpowiedzialany za finalizacje połączenia bluetooth 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em s} & -\/ informacja o aktualnym etapie usługi \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8cpp_source_l00077}{77}} pliku \mbox{\hyperlink{BluetoothManager_8cpp_source}{Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordflow}{if}\ (s\ ==\ QLowEnergyService::RemoteServiceDiscovered)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_ad1669c17dd522010130379f51043cfac}{writeCharacteristic}}\ =\ \mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}}-\/>characteristic(\mbox{\hyperlink{classBluetoothManager_a6eebb822a7de8a142b0ddb1bde6b537e}{charWriteUuid}});}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ QLowEnergyCharacteristic\ readChar\ =\ \mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}}-\/>characteristic(\mbox{\hyperlink{classBluetoothManager_ad342110835a10e4cf99bcaa9883ab0a7}{charReadUuid}});}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classBluetoothManager_ad1669c17dd522010130379f51043cfac}{writeCharacteristic}}.isValid()\ ||\ !readChar.isValid())\ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ emit\ \mbox{\hyperlink{classBluetoothManager_adebf07d0798ba058399161c6154dd90c}{connectionStatusChanged}}(\textcolor{keyword}{false},\ \textcolor{stringliteral}{"{}Błąd:\ Nie\ znaleziono\ kanałów\ RX/TX"{}});}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QLowEnergyDescriptor\ notificationDesc\ =\ readChar.descriptor(QBluetoothUuid::DescriptorType::ClientCharacteristicConfiguration);}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (notificationDesc.isValid())\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}}-\/>writeDescriptor(notificationDesc,\ QByteArray::fromHex(\textcolor{stringliteral}{"{}0100"{}}));}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ emit\ \mbox{\hyperlink{classBluetoothManager_adebf07d0798ba058399161c6154dd90c}{connectionStatusChanged}}(\textcolor{keyword}{true},\ \textcolor{stringliteral}{"{}Gotowy\ do\ transmisji"{}});}
+\DoxyCodeLine{00095\ \ \ \ \ \}}
+\DoxyCodeLine{00096\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothManager_ab77c1cefaba1ae07756be1c3a8aead7b}\label{classBluetoothManager_ab77c1cefaba1ae07756be1c3a8aead7b} 
+\index{BluetoothManager@{BluetoothManager}!updateCharacteristicValue@{updateCharacteristicValue}}
+\index{updateCharacteristicValue@{updateCharacteristicValue}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{updateCharacteristicValue}{updateCharacteristicValue}}
+{\footnotesize\ttfamily void Bluetooth\+Manager\+::update\+Characteristic\+Value (\begin{DoxyParamCaption}\item[{const QLow\+Energy\+Characteristic \&}]{c,  }\item[{const QByte\+Array \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+
+
+Odbieranie przysłanych wiadomości. 
+
+Slot odpowiada za odbieranie wiadomości przysłanych od urządzenia bluetooth 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em c} & -\/ referencja na obiekt charakterystyki \\
+\hline
+\mbox{\texttt{ in}}  & {\em value} & -\/ tablica przysłanych danych binarnych \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8cpp_source_l00105}{105}} pliku \mbox{\hyperlink{BluetoothManager_8cpp_source}{Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordflow}{if}\ (c.uuid()\ ==\ \mbox{\hyperlink{classBluetoothManager_ad342110835a10e4cf99bcaa9883ab0a7}{charReadUuid}})\ \{}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ emit\ \mbox{\hyperlink{classBluetoothManager_a260c5488ce205bd126c2e615b3f43da1}{dataReceived}}(value);}
+\DoxyCodeLine{00108\ \ \ \ \ \}}
+\DoxyCodeLine{00109\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothManager_a03fe6e39943d025b44a8ee7be0715a14}\label{classBluetoothManager_a03fe6e39943d025b44a8ee7be0715a14} 
+\index{BluetoothManager@{BluetoothManager}!writeData@{writeData}}
+\index{writeData@{writeData}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{writeData()}{writeData()}}
+{\footnotesize\ttfamily void Bluetooth\+Manager\+::write\+Data (\begin{DoxyParamCaption}\item[{const QString \&}]{data }\end{DoxyParamCaption})}
+
+
+
+Wysłanie wiadomości po Bluetooth. 
+
+Funkcja powoduje wysłanie wiadomości do urządzenia po bluetooth 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em data} & -\/ wiadomość do wysłania \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8cpp_source_l00117}{117}} pliku \mbox{\hyperlink{BluetoothManager_8cpp_source}{Bluetooth\+Manager.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}}\ \&\&\ \mbox{\hyperlink{classBluetoothManager_ad1669c17dd522010130379f51043cfac}{writeCharacteristic}}.isValid())\ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ QByteArray\ bytes\ =\ (data\ +\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}).toUtf8();}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}{service}}-\/>writeCharacteristic(\mbox{\hyperlink{classBluetoothManager_ad1669c17dd522010130379f51043cfac}{writeCharacteristic}},\ bytes,\ QLowEnergyService::WriteWithResponse);}
+\DoxyCodeLine{00121\ \ \ \ \ \}}
+\DoxyCodeLine{00122\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classBluetoothManager_ad342110835a10e4cf99bcaa9883ab0a7}\label{classBluetoothManager_ad342110835a10e4cf99bcaa9883ab0a7} 
+\index{BluetoothManager@{BluetoothManager}!charReadUuid@{charReadUuid}}
+\index{charReadUuid@{charReadUuid}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{charReadUuid}{charReadUuid}}
+{\footnotesize\ttfamily const QBluetooth\+Uuid Bluetooth\+Manager\+::char\+Read\+Uuid = QBluetooth\+Uuid(QString("{}\{6e400003-\/b5a3-\/f393-\/e0a9-\/e50e24dcca9e\}"{}))\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8hpp_source_l00038}{38}} pliku \mbox{\hyperlink{BluetoothManager_8hpp_source}{Bluetooth\+Manager.\+hpp}}.
+
+\Hypertarget{classBluetoothManager_a6eebb822a7de8a142b0ddb1bde6b537e}\label{classBluetoothManager_a6eebb822a7de8a142b0ddb1bde6b537e} 
+\index{BluetoothManager@{BluetoothManager}!charWriteUuid@{charWriteUuid}}
+\index{charWriteUuid@{charWriteUuid}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{charWriteUuid}{charWriteUuid}}
+{\footnotesize\ttfamily const QBluetooth\+Uuid Bluetooth\+Manager\+::char\+Write\+Uuid = QBluetooth\+Uuid(QString("{}\{6e400002-\/b5a3-\/f393-\/e0a9-\/e50e24dcca9e\}"{}))\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8hpp_source_l00037}{37}} pliku \mbox{\hyperlink{BluetoothManager_8hpp_source}{Bluetooth\+Manager.\+hpp}}.
+
+\Hypertarget{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5}\label{classBluetoothManager_af8608eb8f9ceab1a204c7418baf29af5} 
+\index{BluetoothManager@{BluetoothManager}!controller@{controller}}
+\index{controller@{controller}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{controller}{controller}}
+{\footnotesize\ttfamily QLow\+Energy\+Controller\texorpdfstring{$\ast$}{*} Bluetooth\+Manager\+::controller = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8hpp_source_l00031}{31}} pliku \mbox{\hyperlink{BluetoothManager_8hpp_source}{Bluetooth\+Manager.\+hpp}}.
+
+\Hypertarget{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b}\label{classBluetoothManager_aa2b2ebc8ddc8af7a2bd6eeb39b88e42b} 
+\index{BluetoothManager@{BluetoothManager}!service@{service}}
+\index{service@{service}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{service}{service}}
+{\footnotesize\ttfamily QLow\+Energy\+Service\texorpdfstring{$\ast$}{*} Bluetooth\+Manager\+::service = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8hpp_source_l00032}{32}} pliku \mbox{\hyperlink{BluetoothManager_8hpp_source}{Bluetooth\+Manager.\+hpp}}.
+
+\Hypertarget{classBluetoothManager_a871e9af5d86029281e9c1d95e1f396d3}\label{classBluetoothManager_a871e9af5d86029281e9c1d95e1f396d3} 
+\index{BluetoothManager@{BluetoothManager}!serviceUuid@{serviceUuid}}
+\index{serviceUuid@{serviceUuid}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{serviceUuid}{serviceUuid}}
+{\footnotesize\ttfamily const QBluetooth\+Uuid Bluetooth\+Manager\+::service\+Uuid = QBluetooth\+Uuid(QString("{}6E400001-\/B5\+A3-\/F393-\/E0\+A9-\/E50\+E24\+DCCA9\+E"{}))\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8hpp_source_l00036}{36}} pliku \mbox{\hyperlink{BluetoothManager_8hpp_source}{Bluetooth\+Manager.\+hpp}}.
+
+\Hypertarget{classBluetoothManager_ad1669c17dd522010130379f51043cfac}\label{classBluetoothManager_ad1669c17dd522010130379f51043cfac} 
+\index{BluetoothManager@{BluetoothManager}!writeCharacteristic@{writeCharacteristic}}
+\index{writeCharacteristic@{writeCharacteristic}!BluetoothManager@{BluetoothManager}}
+\doxysubsubsection{\texorpdfstring{writeCharacteristic}{writeCharacteristic}}
+{\footnotesize\ttfamily QLow\+Energy\+Characteristic Bluetooth\+Manager\+::write\+Characteristic\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothManager_8hpp_source_l00033}{33}} pliku \mbox{\hyperlink{BluetoothManager_8hpp_source}{Bluetooth\+Manager.\+hpp}}.
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{BluetoothManager_8hpp}{Bluetooth\+Manager.\+hpp}}\item 
+\mbox{\hyperlink{moc__BluetoothManager_8cpp}{moc\+\_\+\+Bluetooth\+Manager.\+cpp}}\item 
+\mbox{\hyperlink{BluetoothManager_8cpp}{Bluetooth\+Manager.\+cpp}}\end{DoxyCompactItemize}

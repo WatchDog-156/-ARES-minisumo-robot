@@ -1,0 +1,236 @@
+\doxysection{Dokumentacja klasy Bluetooth\+Logger}
+\hypertarget{classBluetoothLogger}{}\label{classBluetoothLogger}\index{BluetoothLogger@{BluetoothLogger}}
+
+
+{\ttfamily \#include $<$Bluetooth\+Logger.\+hpp$>$}
+
+
+
+Diagram dziedziczenia dla Bluetooth\+Logger
+% FIG 0
+
+
+Diagram współpracy dla Bluetooth\+Logger\+:
+% FIG 1
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBluetoothLogger_a419fe259722ddafbe66e9ee28bae8b92}{Bluetooth\+Logger}} (QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor nowego obiektu Bluetooth Logger. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classBluetoothLogger_a696898dee6afb9aca0204ba56bdf3b87}{\texorpdfstring{$\sim$}{\string~}\+Bluetooth\+Logger}} ()
+\begin{DoxyCompactList}\small\item\em Destruktor obiektu Bluetooth Logger. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBluetoothLogger_a5930afd7e38010f50e9f4b16d4e05be8}{add\+Sended\+Log}} (const QString \&log)
+\begin{DoxyCompactList}\small\item\em Funkcja odpowiadająca za dodawanie wysłanych logów. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBluetoothLogger_a7609c86995f5781fcc3432096c957981}{add\+Received\+Log}} (const QString \&log)
+\begin{DoxyCompactList}\small\item\em Funkcja odpowiadająca za dodanie odebranych logów. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classBluetoothLogger_a2c7810166a3a56d1dd52c150b3b153a1}{change\+Event}} (QEvent \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Funkcja do aktualizacji języka interfejsu graficznego. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Sloty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classBluetoothLogger_a1f45ef0028d9ebade63c55cfd6ed001e}{on\+\_\+button\+Reset\+\_\+clicked}} ()
+\begin{DoxyCompactList}\small\item\em Funkcja odpowiadająca za przycisk RESET. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classUi_1_1BluetoothLogger}{Ui\+::\+Bluetooth\+Logger}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothLogger_8hpp_source_l00011}{11}} pliku \mbox{\hyperlink{BluetoothLogger_8hpp_source}{Bluetooth\+Logger.\+hpp}}.
+
+
+
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classBluetoothLogger_a419fe259722ddafbe66e9ee28bae8b92}\label{classBluetoothLogger_a419fe259722ddafbe66e9ee28bae8b92} 
+\index{BluetoothLogger@{BluetoothLogger}!BluetoothLogger@{BluetoothLogger}}
+\index{BluetoothLogger@{BluetoothLogger}!BluetoothLogger@{BluetoothLogger}}
+\doxysubsubsection{\texorpdfstring{BluetoothLogger()}{BluetoothLogger()}}
+{\footnotesize\ttfamily Bluetooth\+Logger\+::\+Bluetooth\+Logger (\begin{DoxyParamCaption}\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor nowego obiektu Bluetooth Logger. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em parent} & -\/ wskażnik na rodzica obiektu \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothLogger_8cpp_source_l00021}{21}} pliku \mbox{\hyperlink{BluetoothLogger_8cpp_source}{Bluetooth\+Logger.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00022\ \ \ \ \ :\ QDialog(parent)}
+\DoxyCodeLine{00023\ \ \ \ \ ,\ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}(\textcolor{keyword}{new}\ \mbox{\hyperlink{classUi_1_1BluetoothLogger}{Ui::BluetoothLogger}})}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}-\/>\mbox{\hyperlink{classUi__BluetoothLogger_ac69c43e541e9b72ff9de5f180782ccf2}{setupUi}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ this-\/>setWindowTitle(tr(\textcolor{stringliteral}{"{}Bluetooth\ Logger"{}}));}
+\DoxyCodeLine{00028\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothLogger_a696898dee6afb9aca0204ba56bdf3b87}\label{classBluetoothLogger_a696898dee6afb9aca0204ba56bdf3b87} 
+\index{BluetoothLogger@{BluetoothLogger}!````~BluetoothLogger@{\texorpdfstring{$\sim$}{\string~}BluetoothLogger}}
+\index{````~BluetoothLogger@{\texorpdfstring{$\sim$}{\string~}BluetoothLogger}!BluetoothLogger@{BluetoothLogger}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}BluetoothLogger()}{\string~BluetoothLogger()}}
+{\footnotesize\ttfamily Bluetooth\+Logger\+::\texorpdfstring{$\sim$}{\string~}\+Bluetooth\+Logger (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destruktor obiektu Bluetooth Logger. 
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothLogger_8cpp_source_l00034}{34}} pliku \mbox{\hyperlink{BluetoothLogger_8cpp_source}{Bluetooth\+Logger.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00035\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{delete}\ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}};}
+\DoxyCodeLine{00037\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classBluetoothLogger_a7609c86995f5781fcc3432096c957981}\label{classBluetoothLogger_a7609c86995f5781fcc3432096c957981} 
+\index{BluetoothLogger@{BluetoothLogger}!addReceivedLog@{addReceivedLog}}
+\index{addReceivedLog@{addReceivedLog}!BluetoothLogger@{BluetoothLogger}}
+\doxysubsubsection{\texorpdfstring{addReceivedLog()}{addReceivedLog()}}
+{\footnotesize\ttfamily void Bluetooth\+Logger\+::add\+Received\+Log (\begin{DoxyParamCaption}\item[{const QString \&}]{log }\end{DoxyParamCaption})}
+
+
+
+Funkcja odpowiadająca za dodanie odebranych logów. 
+
+Funkcja odpowiada za dodanie logów odebranych od urządzenia w odpowiednim miejscu w oknie Bluetooth Logger 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em log} & -\/ przysłana wiadomość do wyświetlenia \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothLogger_8cpp_source_l00071}{71}} pliku \mbox{\hyperlink{BluetoothLogger_8cpp_source}{Bluetooth\+Logger.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00072\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ QString\ time\ =\ QDateTime::currentDateTime().toString(\textcolor{stringliteral}{"{}HH:mm:ss.zzz"{}});}
+\DoxyCodeLine{00074\ \ \ \ \ QString\ label\ =\ QString(\textcolor{stringliteral}{"{}[\%1]\ LOGGER\ <<\ \%2"{}}).arg(time).arg(log);}
+\DoxyCodeLine{00075\ \ \ \ \ QListWidgetItem\ *item\ =\ \textcolor{keyword}{new}\ QListWidgetItem(label);}
+\DoxyCodeLine{00076\ \ \ \ \ item-\/>setForeground(Qt::darkGreen);\ \textcolor{comment}{//\ Dark\ Green}}
+\DoxyCodeLine{00077\ \ \ \ \ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}-\/>\mbox{\hyperlink{classUi__BluetoothLogger_a7e9a12129f55990c466c4f3dcba1efbc}{listLog}}-\/>addItem(item);}
+\DoxyCodeLine{00078\ \ \ \ \ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}-\/>\mbox{\hyperlink{classUi__BluetoothLogger_a7e9a12129f55990c466c4f3dcba1efbc}{listLog}}-\/>scrollToBottom();}
+\DoxyCodeLine{00079\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothLogger_a5930afd7e38010f50e9f4b16d4e05be8}\label{classBluetoothLogger_a5930afd7e38010f50e9f4b16d4e05be8} 
+\index{BluetoothLogger@{BluetoothLogger}!addSendedLog@{addSendedLog}}
+\index{addSendedLog@{addSendedLog}!BluetoothLogger@{BluetoothLogger}}
+\doxysubsubsection{\texorpdfstring{addSendedLog()}{addSendedLog()}}
+{\footnotesize\ttfamily void Bluetooth\+Logger\+::add\+Sended\+Log (\begin{DoxyParamCaption}\item[{const QString \&}]{log }\end{DoxyParamCaption})}
+
+
+
+Funkcja odpowiadająca za dodawanie wysłanych logów. 
+
+Funkcja odpowiada za dodanie logów wysłanych do urządzenia w odpowiednim miejscu w oknie Bluetooth Logger 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em log} & -\/ wysłana wiadomość do wyświetlenia \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothLogger_8cpp_source_l00055}{55}} pliku \mbox{\hyperlink{BluetoothLogger_8cpp_source}{Bluetooth\+Logger.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00056\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ QString\ time\ =\ QDateTime::currentDateTime().toString(\textcolor{stringliteral}{"{}HH:mm:ss.zzz"{}});}
+\DoxyCodeLine{00058\ \ \ \ \ QString\ label\ =\ QString(\textcolor{stringliteral}{"{}[\%1]\ LOGGER\ >>\ \%2"{}}).arg(time).arg(log);}
+\DoxyCodeLine{00059\ \ \ \ \ QListWidgetItem\ *item\ =\ \textcolor{keyword}{new}\ QListWidgetItem(label);}
+\DoxyCodeLine{00060\ \ \ \ \ item-\/>setForeground(QColor(255,\ 165,\ 0));\ \textcolor{comment}{//\ Orange}}
+\DoxyCodeLine{00061\ \ \ \ \ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}-\/>\mbox{\hyperlink{classUi__BluetoothLogger_a7e9a12129f55990c466c4f3dcba1efbc}{listLog}}-\/>addItem(item);}
+\DoxyCodeLine{00062\ \ \ \ \ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}-\/>\mbox{\hyperlink{classUi__BluetoothLogger_a7e9a12129f55990c466c4f3dcba1efbc}{listLog}}-\/>scrollToBottom();}
+\DoxyCodeLine{00063\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothLogger_a2c7810166a3a56d1dd52c150b3b153a1}\label{classBluetoothLogger_a2c7810166a3a56d1dd52c150b3b153a1} 
+\index{BluetoothLogger@{BluetoothLogger}!changeEvent@{changeEvent}}
+\index{changeEvent@{changeEvent}!BluetoothLogger@{BluetoothLogger}}
+\doxysubsubsection{\texorpdfstring{changeEvent()}{changeEvent()}}
+{\footnotesize\ttfamily void Bluetooth\+Logger\+::change\+Event (\begin{DoxyParamCaption}\item[{QEvent \texorpdfstring{$\ast$}{*}}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Funkcja do aktualizacji języka interfejsu graficznego. 
+
+Funkcja reaguje na zdarzenie QEvent\+::\+Language\+Change, które jest wysyłane, gdy w aplikacji zostanie zainstalowany nowy obiekt QTranslator. \texorpdfstring{$\ast$}{*} 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em event} & -\/ wskaźnik na obiekt zdarzenia \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothLogger_8cpp_source_l00088}{88}} pliku \mbox{\hyperlink{BluetoothLogger_8cpp_source}{Bluetooth\+Logger.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordflow}{if}(event-\/>type()\ ==\ QEvent::LanguageChange)\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}-\/>\mbox{\hyperlink{classUi__BluetoothLogger_abad9fa981708bd6d8f932632f0eb2c43}{retranslateUi}}(\textcolor{keyword}{this});\ }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ this-\/>setWindowTitle(tr(\textcolor{stringliteral}{"{}Bluetooth\ Logger"{}}));}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ \ \ \ \ QDialog::changeEvent(event);\ }
+\DoxyCodeLine{00094\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classBluetoothLogger_a1f45ef0028d9ebade63c55cfd6ed001e}\label{classBluetoothLogger_a1f45ef0028d9ebade63c55cfd6ed001e} 
+\index{BluetoothLogger@{BluetoothLogger}!on\_buttonReset\_clicked@{on\_buttonReset\_clicked}}
+\index{on\_buttonReset\_clicked@{on\_buttonReset\_clicked}!BluetoothLogger@{BluetoothLogger}}
+\doxysubsubsection{\texorpdfstring{on\_buttonReset\_clicked}{on\_buttonReset\_clicked}}
+{\footnotesize\ttfamily void Bluetooth\+Logger\+::on\+\_\+button\+Reset\+\_\+clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+
+
+Funkcja odpowiadająca za przycisk RESET. 
+
+Funkcja odpowiada za resetowanie wyświetlanych logów po naciśnięciu przycisku RESET 
+
+Definicja w linii \mbox{\hyperlink{BluetoothLogger_8cpp_source_l00044}{44}} pliku \mbox{\hyperlink{BluetoothLogger_8cpp_source}{Bluetooth\+Logger.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00045\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}}-\/>\mbox{\hyperlink{classUi__BluetoothLogger_a7e9a12129f55990c466c4f3dcba1efbc}{listLog}}-\/>clear();}
+\DoxyCodeLine{00047\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}\label{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251} 
+\index{BluetoothLogger@{BluetoothLogger}!ui@{ui}}
+\index{ui@{ui}!BluetoothLogger@{BluetoothLogger}}
+\doxysubsubsection{\texorpdfstring{ui}{ui}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUi_1_1BluetoothLogger}{Ui\+::\+Bluetooth\+Logger}}\texorpdfstring{$\ast$}{*} Bluetooth\+Logger\+::ui\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{BluetoothLogger_8hpp_source_l00029}{29}} pliku \mbox{\hyperlink{BluetoothLogger_8hpp_source}{Bluetooth\+Logger.\+hpp}}.
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{BluetoothLogger_8hpp}{Bluetooth\+Logger.\+hpp}}\item 
+\mbox{\hyperlink{BluetoothLogger_8cpp}{Bluetooth\+Logger.\+cpp}}\end{DoxyCompactItemize}

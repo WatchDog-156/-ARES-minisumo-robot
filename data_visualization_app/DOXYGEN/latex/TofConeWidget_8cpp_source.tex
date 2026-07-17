@@ -1,0 +1,65 @@
+\doxysection{Tof\+Cone\+Widget.\+cpp}
+\hypertarget{TofConeWidget_8cpp_source}{}\label{TofConeWidget_8cpp_source}\index{TofConeWidget.cpp@{TofConeWidget.cpp}}
+\mbox{\hyperlink{TofConeWidget_8cpp}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{TofConeWidget_8hpp}{TofConeWidget.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <QPainterPath>}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <QColor>}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00020}\mbox{\hyperlink{classTofConeWidget_a6c14f479888188da9c1a408b7638c89a}{00020}}\ \mbox{\hyperlink{classTofConeWidget_a6c14f479888188da9c1a408b7638c89a}{TofConeWidget::TofConeWidget}}(QWidget\ *parent)\ :\ QWidget(parent)}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00021}00021\ \{}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00022}00022\ \ \ \ \ setAttribute(Qt::WA\_TranslucentBackground);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00023}00023\ \ \ \ \ setSizePolicy(QSizePolicy::Expanding,\ QSizePolicy::Expanding);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00024}00024\ \}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00034}\mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{00034}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{TofConeWidget::setData}}(\textcolor{keywordtype}{int}\ distanceMm,\ \textcolor{keywordtype}{double}\ angleDeg)}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00035}00035\ \{}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00036}00036\ \ \ \ \ \mbox{\hyperlink{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350}{m\_distance}}\ =\ qBound(0,\ distanceMm,\ 800);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00037}00037\ \ \ \ \ \mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{m\_angleDeg}}\ =\ angleDeg;}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00038}00038\ \ \ \ \ update();}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00039}00039\ \}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00047}\mbox{\hyperlink{classTofConeWidget_a4eb65a5f3ff7cc83b4f39aee24f2d336}{00047}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTofConeWidget_a4eb65a5f3ff7cc83b4f39aee24f2d336}{TofConeWidget::paintEvent}}(QPaintEvent\ *)}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00048}00048\ \{}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00049}00049\ \ \ \ \ QPainter\ p(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00050}00050\ \ \ \ \ p.setRenderHint(QPainter::Antialiasing);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00052}00052\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ maxLength\ =\ height()\ *\ 0.92;}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ halfAngle\ =\ 12.0;}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00054}00054\ \ \ \ \ \textcolor{keywordtype}{double}\ ratio\ =\ qBound(0.0,\ \mbox{\hyperlink{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350}{m\_distance}}\ /\ 800.0,\ 1.0);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00055}00055\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ coneLength\ =\ maxLength\ *\ (0.10\ +\ 0.90\ *\ ratio);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00058}00058\ \ \ \ \ QPointF\ top(width()\ /\ 2.0,\ height()\ -\/\ 4);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00060}00060\ \ \ \ \ \textcolor{keywordtype}{double}\ rad1\ =\ qDegreesToRadians(-\/90.0\ +\ \mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{m\_angleDeg}}\ -\/\ halfAngle);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00061}00061\ \ \ \ \ \textcolor{keywordtype}{double}\ rad2\ =\ qDegreesToRadians(-\/90.0\ +\ \mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{m\_angleDeg}}\ +\ halfAngle);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00063}00063\ \ \ \ \ QPointF\ p1(top.x()\ +\ coneLength\ *\ cos(rad1),\ top.y()\ +\ coneLength\ *\ sin(rad1));}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00064}00064\ \ \ \ \ QPointF\ p2(top.x()\ +\ coneLength\ *\ cos(rad2),\ top.y()\ +\ coneLength\ *\ sin(rad2));}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00066}00066\ \ \ \ \ QPainterPath\ path;}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00067}00067\ \ \ \ \ path.moveTo(top);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00068}00068\ \ \ \ \ path.lineTo(p1);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00069}00069\ \ \ \ \ path.lineTo(p2);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00070}00070\ \ \ \ \ path.closeSubpath();}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00072}00072\ \ \ \ \ \textcolor{keywordtype}{int}\ red\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}((1.0\ -\/\ ratio)\ *\ 220);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00073}00073\ \ \ \ \ \textcolor{keywordtype}{int}\ green\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(ratio\ *\ 180);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00075}00075\ \ \ \ \ QColor\ fill(red,\ green,\ 50,\ 200);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00076}00076\ \ \ \ \ QColor\ border\ =\ fill.darker(140);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00077}00077\ \ \ \ \ border.setAlpha(255);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00079}00079\ \ \ \ \ p.setBrush(fill);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00080}00080\ \ \ \ \ p.setPen(QPen(border,\ 1.2));}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00081}00081\ \ \ \ \ p.drawPath(path);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00083}00083\ \ \ \ \ p.setBrush(border);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00084}00084\ \ \ \ \ p.setPen(Qt::NoPen);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00085}00085\ \ \ \ \ p.drawEllipse(top,\ 3.0,\ 3.0);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8cpp_source_l00087}00087\ \}}
+
+\end{DoxyCode}

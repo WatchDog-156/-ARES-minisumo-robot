@@ -1,0 +1,38 @@
+\doxysection{Bluetooth\+Logger.\+hpp}
+\hypertarget{BluetoothLogger_8hpp_source}{}\label{BluetoothLogger_8hpp_source}\index{BluetoothLogger.hpp@{BluetoothLogger.hpp}}
+\mbox{\hyperlink{BluetoothLogger_8hpp}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ BLUETOOTHLOGGER\_H}}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00002}00002\ \textcolor{preprocessor}{\#define\ BLUETOOTHLOGGER\_H}}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QDialog>}}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QEvent>}}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00007}00007\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceUi}{Ui}}\ \{}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00008}00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBluetoothLogger}{BluetoothLogger}};}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00009}00009\ \}}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00011}\mbox{\hyperlink{classBluetoothLogger}{00011}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBluetoothLogger}{BluetoothLogger}}\ :\ \textcolor{keyword}{public}\ QDialog}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00012}00012\ \{}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00013}00013\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00015}00015\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00016}00016\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classBluetoothLogger}{BluetoothLogger}}(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00017}00017\ \ \ \ \ \mbox{\hyperlink{classBluetoothLogger_a696898dee6afb9aca0204ba56bdf3b87}{\string~BluetoothLogger}}();}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00019}00019\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBluetoothLogger_a5930afd7e38010f50e9f4b16d4e05be8}{addSendedLog}}(\textcolor{keyword}{const}\ QString\ \&log);}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00020}00020\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBluetoothLogger_a7609c86995f5781fcc3432096c957981}{addReceivedLog}}(\textcolor{keyword}{const}\ QString\ \&log);}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00022}00022\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBluetoothLogger_a2c7810166a3a56d1dd52c150b3b153a1}{changeEvent}}(QEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00025}00025\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00026}00026\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBluetoothLogger_a1f45ef0028d9ebade63c55cfd6ed001e}{on\_buttonReset\_clicked}}();}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00028}00028\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00029}\mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{00029}}\ \ \ \ \ \mbox{\hyperlink{classUi_1_1BluetoothLogger}{Ui::BluetoothLogger}}\ *\mbox{\hyperlink{classBluetoothLogger_a9963097f50f29e10abfde1a79efde251}{ui}};}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00030}00030\ \};}
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{BluetoothLogger_8hpp_source_l00032}00032\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ BLUETOOTHLOGGER\_H}}
+
+\end{DoxyCode}

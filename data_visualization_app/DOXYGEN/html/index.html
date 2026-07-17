@@ -1,0 +1,215 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PDW_Ares: Projekt ARES – Autonomiczny Robot Elektroniczny Sumo</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PDW_Ares
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano przez Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('index.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Projekt ARES – Autonomiczny Robot Elektroniczny Sumo </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1><a class="anchor" id="intro_sec"></a>
+Wprowadzenie</h1>
+<p>Projekt <b>ARES</b> obejmuje wykonanie autonomicznego robota mobilnego klasy <b>MiniSumo</b> oraz dedykowanej aplikacji okienkowej <b>Panel Danych Wizualnych ARES</b> napisanej w środowisku Qt. Robot został zaprojektowany do rywalizacji na arenie zgodnej z regulaminem <em>Robotic Arena</em>. Jego głównym celem jest lokalizacja przeciwnika, szybkie doprowadzenie do starcia i wypchnięcie go poza krawędź ringu, przy jednoczesnym autonomicznym unikaniu białej linii.</p>
+<p><em>Projekt realizowany w ramach przedmiotów: Sterowniki Robotów oraz Wizualizacja Danych Sensorycznych.</em></p>
+<hr  />
+<h1><a class="anchor" id="arch_sec"></a>
+Architektura Systemu</h1>
+<p>System sterowania i wizualizacji robota ARES dzieli się na trzy główne warstwy:</p><ol type="1">
+<li><b>Warstwa sprzętowa:</b> Mikrokontroler, czujniki krawędzi oraz odległości, silniki, układy wykonawcze i zasilanie.</li>
+<li><b>Warstwa sterowania (Firmware):</b> Autonomiczny program uruchomiony na Raspberry Pi Pico 2 WH, realizujący maszynę stanów walki.</li>
+<li><b>Warstwa wizualizacji i komunikacji (Aplikacja Qt):</b> Panel PC łączący się przez Bluetooth Low Energy (BLE), służący do monitorowania sensorów w czasie rzeczywistym i debugowania.</li>
+</ol>
+<hr  />
+<h1><a class="anchor" id="hw_sec"></a>
+Specyfikacja Sprzętowa i Peryferia</h1>
+<p>Sercem robota jest mikrokontroler <b>Raspberry Pi Pico 2 WH</b> (układ RP2350, ARM Cortex M33).</p>
+<h2><a class="anchor" id="pins_sec"></a>
+Konfiguracja wyprowadzeń GPIO</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadCenter">Pin   </th><th class="markdownTableHeadNone">Tryb pracy   </th><th class="markdownTableHeadNone">Funkcja    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><b>1</b>   </td><td class="markdownTableBodyNone">USART0 TX   </td><td class="markdownTableBodyNone">Wysyłanie danych Bluetooth    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter"><b>2</b>   </td><td class="markdownTableBodyNone">USART0 RX   </td><td class="markdownTableBodyNone">Odbieranie danych Bluetooth    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><b>10</b>   </td><td class="markdownTableBodyNone">GPIO_Output   </td><td class="markdownTableBodyNone">Silnik lewy – kierunek "do przodu"    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter"><b>11</b>   </td><td class="markdownTableBodyNone">GPIO_Output   </td><td class="markdownTableBodyNone">Silnik lewy – kierunek "do tyłu"    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><b>12</b>   </td><td class="markdownTableBodyNone">PWM   </td><td class="markdownTableBodyNone">Silnik lewy – sygnał prędkości PWM    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter"><b>14</b>   </td><td class="markdownTableBodyNone">PWM   </td><td class="markdownTableBodyNone">Silnik prawy – sygnał prędkości PWM    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><b>15</b>   </td><td class="markdownTableBodyNone">GPIO_Output   </td><td class="markdownTableBodyNone">Silnik prawy – kierunek "do tyłu"    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter"><b>16</b>   </td><td class="markdownTableBodyNone">GPIO_Output   </td><td class="markdownTableBodyNone">Silnik prawy – kierunek "do przodu"    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><b>19</b>   </td><td class="markdownTableBodyNone">GPIO_Input   </td><td class="markdownTableBodyNone">Start walki (przycisk / moduł startowy)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter"><b>20</b>   </td><td class="markdownTableBodyNone">GPIO_Input   </td><td class="markdownTableBodyNone">Kill (koniec walki / stop awaryjny)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><b>21-25</b>   </td><td class="markdownTableBodyNone">GPIO_Output   </td><td class="markdownTableBodyNone">Piny XSHUT 1-4 do sekwencyjnego adresowania czujników VL53L0X    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter"><b>26</b>   </td><td class="markdownTableBodyNone">I2C0 SDA   </td><td class="markdownTableBodyNone">Dane z czujników odległości IR (ToF)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><b>27</b>   </td><td class="markdownTableBodyNone">I2C0 SCL   </td><td class="markdownTableBodyNone">Zegar magistrali I2C dla czujników odległości    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter"><b>31</b>   </td><td class="markdownTableBodyNone">ADC_IN   </td><td class="markdownTableBodyNone">Prawy fototranzystorowy czujnik linii    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><b>32</b>   </td><td class="markdownTableBodyNone">ADC_IN   </td><td class="markdownTableBodyNone">Lewy fototranzystorowy czujnik linii   </td></tr>
+</table>
+<h2><a class="anchor" id="sub_hw_components"></a>
+Komponenty wykonawcze i pomiarowe</h2>
+<ul>
+<li><b>Czujniki odległości (4 szt.):</b> VL53L0X (ToF, zasięg do 200 cm, interfejs I2C). Rozmieszczone jako 2 przednie i 2 skośne.</li>
+<li><b>Czujniki krawędzi ringu:</b> KTIR0711S (odbiciowe, wyjście analogowe ADC 12-bit).</li>
+<li><b>Sterownik silników:</b> TB6612FNG (prąd ciągły 1.2A na kanał, sterowanie kierunkiem + PWM).</li>
+<li><b>Napęd:</b> 2x Silniki DC N20-BT37 z przekładnią 210:1 (140 RPM, moment 3.6 kg·cm).</li>
+<li><b>System ASS (Anti-Sumo System):</b> 2x serwomechanizmy MG90S Mikro rozkładające białe ekrany w celu zmylenia czujników przeciwnika.</li>
+<li><b>Moduł startowy:</b> Urządzenie zgodne z wymogami zawodów, zapobiegające falstartom (sterowane zdalnie przez sędziego).</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="fw_sec"></a>
+Logika i Oprogramowanie Robota</h1>
+<p>Algorytm robota zaimplementowany jest w postaci maszyny stanów, która odpowiada za autonomiczny cykl walki:</p><ul>
+<li><b>Stan START:</b> Inicjalizacja peryferiów (I2C, ADC, PWM), sekwencyjne nadawanie adresów I2C dla czujników VL53L0X za pomocą linii XSHUT, kalibracja czujników.</li>
+<li><b>Stan WALKA:</b> Aktywowany sygnałem z modułu startowego (piny logiczne w stanie 1,1). Robot przetwarza odczyty odległości i linii, realizując wybraną strategię walki. Następuje również opuszczenie skrzydeł systemu ASS za pomocą serwomechanizmów (PWM 50Hz). Prędkość silników jest skalowana w przedziale [0-100%].</li>
+<li><b>Stan KONIEC:</b> Zatrzymanie silników (stan STOP/Luz lub Hamulec) po otrzymaniu sygnału zatrzymania ze startera (piny w stanie 0,0).</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="app_sec"></a>
+Panel Danych Wizualnych (Aplikacja PC)</h1>
+<p>Do monitorowania pracy robota w czasie rzeczywistym służy dedykowana aplikacja okienkowa napisana w frameworku <b>Qt</b>.</p><ul>
+<li></li>
+</ul>
+<h2><a class="anchor" id="app_features"></a>
+Główne funkcjonalności panelu:</h2>
+<ul>
+<li><b>Wizualizacja ROBOT:</b> Interaktywny widok prezentujący dane z sensorów odległości w formie kolorowych stożków o zmiennej długości oraz wektory pracy silników.</li>
+<li><b>Wizualizacja ROAD:</b> Śledzenie i rysowanie przebytej ścieżki robota na wirtualnej siatce o wymiarach 1x1 m.</li>
+<li><b>Wykresy w czasie rzeczywistym:</b> Dynamiczne wykresy przebiegu danych dla czujników odległości (TOF) oraz czujników odbiciowych linii (LINE DETECTORS).</li>
+<li><b>Terminal i Logi (LOG):</b> Podgląd surowych danych i komunikatów debugujących wysyłanych z robota.</li>
+<li><b>Zdalne sterowanie:</b> Możliwość manualnego sterowania ruchem robota za pomocą przycisków kierunkowych lub własnych komend tekstowych.</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="comm_sec"></a>
+Protokół Komunikacyjny</h1>
+<p>Komunikacja bezprzewodowa realizowana jest poprzez standard <b>Bluetooth Low Energy (BLE)</b> z wykorzystaniem profilu <b>Nordic UART Service (NUS)</b>.</p><ul>
+<li>- <b>UUID Usługi:</b> <code>6E400001-B5A3-F393-E0A9-E50E24DCCA9E</code></li>
+<li><b>Charakterystyka TX:</b> <code>6E400002-B5A3-F393-E0A9-E50E24DCCA9E</code></li>
+<li><b>Charakterystyka RX:</b> <code>6E400003-B5A3-F393-E0A9-E50E24DCCA9E</code></li>
+</ul>
+<h2><a class="anchor" id="frame_sec"></a>
+Struktura Ramki Telemetrycznej</h2>
+<p>Robot nadaje dane cyklicznie w postaci ciągu znaków ASCII, gdzie sekcje są rozdzielone spacjami: </p><div class="fragment"><div class="line">LINE a a IR b b b b MOTOR c c</div>
+</div><!-- fragment --><ul>
+<li><b>Zakresy przesyłanych wartości:</b></li>
+<li><code>a</code> (czujniki linii ADC): <code>0</code> - <code>4095</code></li>
+<li><code>b</code> (czujniki odległości ToF [mm]): <code>0</code> - <code>800</code></li>
+<li><code>c</code> (wypełnienie PWM silników [%]): <code>-100</code> - <code>100</code> (wartości ujemne oznaczają jazdę wstecz)</li>
+<li>Integrity danych jest zapewnione sprzętowo przez sumy kontrolne CRC w warstwie BLE oraz programowo poprzez walidację składni ASCII w aplikacji Qt.</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="author_sec"></a>
+Autorzy projektu</h1>
+<ul>
+<li><b>Jakub BORSUKIEWICZ</b></li>
+<li><b>Jan FARBOTKO</b> </li>
+</ul>
+</div></div><!-- PageDoc -->
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Wygenerowano przez <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

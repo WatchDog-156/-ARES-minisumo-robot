@@ -1,0 +1,201 @@
+\doxysection{Dokumentacja klasy Motor\+Arrow\+Widget}
+\hypertarget{classMotorArrowWidget}{}\label{classMotorArrowWidget}\index{MotorArrowWidget@{MotorArrowWidget}}
+
+
+{\ttfamily \#include $<$Motor\+Arrow\+Widget.\+hpp$>$}
+
+
+
+Diagram dziedziczenia dla Motor\+Arrow\+Widget
+% FIG 0
+
+
+Diagram współpracy dla Motor\+Arrow\+Widget\+:
+% FIG 1
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classMotorArrowWidget_a159abc73139d41fadb60f24e8138704b}{Motor\+Arrow\+Widget}} (QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor nowego obiektu \doxylink{classMotorArrowWidget}{Motor\+Arrow\+Widget}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMotorArrowWidget_a61e0205a3d71ba41ea53dde6a0d70a34}{set\+Speed}} (int speed)
+\begin{DoxyCompactList}\small\item\em Funckja ustalająca prędkość silnika dla widget\textquotesingle{}a. \end{DoxyCompactList}\item 
+QSize \mbox{\hyperlink{classMotorArrowWidget_a09182af0cf80da323ba9c7fc815b902b}{size\+Hint}} () const override
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classMotorArrowWidget_a446201cff8d4e09f95f6e405dd4803e8}{paint\+Event}} (QPaint\+Event \texorpdfstring{$\ast$}{*}) override
+\begin{DoxyCompactList}\small\item\em Funkcja rysująca krztałt strzałki. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\+\_\+speed}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+
+
+Definicja w linii \mbox{\hyperlink{MotorArrowWidget_8hpp_source_l00006}{6}} pliku \mbox{\hyperlink{MotorArrowWidget_8hpp_source}{Motor\+Arrow\+Widget.\+hpp}}.
+
+
+
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classMotorArrowWidget_a159abc73139d41fadb60f24e8138704b}\label{classMotorArrowWidget_a159abc73139d41fadb60f24e8138704b} 
+\index{MotorArrowWidget@{MotorArrowWidget}!MotorArrowWidget@{MotorArrowWidget}}
+\index{MotorArrowWidget@{MotorArrowWidget}!MotorArrowWidget@{MotorArrowWidget}}
+\doxysubsubsection{\texorpdfstring{MotorArrowWidget()}{MotorArrowWidget()}}
+{\footnotesize\ttfamily Motor\+Arrow\+Widget\+::\+Motor\+Arrow\+Widget (\begin{DoxyParamCaption}\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor nowego obiektu \doxylink{classMotorArrowWidget}{Motor\+Arrow\+Widget}. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em parent} & -\/ wskaźnik na rodzica obiektu \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{MotorArrowWidget_8cpp_source_l00019}{19}} pliku \mbox{\hyperlink{MotorArrowWidget_8cpp_source}{Motor\+Arrow\+Widget.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ QWidget(parent)\{}
+\DoxyCodeLine{00020\ \ \ \ \ setAttribute(Qt::WA\_TranslucentBackground);}
+\DoxyCodeLine{00021\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classMotorArrowWidget_a446201cff8d4e09f95f6e405dd4803e8}\label{classMotorArrowWidget_a446201cff8d4e09f95f6e405dd4803e8} 
+\index{MotorArrowWidget@{MotorArrowWidget}!paintEvent@{paintEvent}}
+\index{paintEvent@{paintEvent}!MotorArrowWidget@{MotorArrowWidget}}
+\doxysubsubsection{\texorpdfstring{paintEvent()}{paintEvent()}}
+{\footnotesize\ttfamily void Motor\+Arrow\+Widget\+::paint\+Event (\begin{DoxyParamCaption}\item[{QPaint\+Event \texorpdfstring{$\ast$}{*}}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Funkcja rysująca krztałt strzałki. 
+
+Funkcja rysuje krztałt strzałki na podstawie otrzymywanych prędkości silnika oraz jego kierunku obrotu 
+
+Definicja w linii \mbox{\hyperlink{MotorArrowWidget_8cpp_source_l00042}{42}} pliku \mbox{\hyperlink{MotorArrowWidget_8cpp_source}{Motor\+Arrow\+Widget.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\_speed}}\ ==\ 0)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00044\ \ \ \ \ QPainter\ p(\textcolor{keyword}{this});}
+\DoxyCodeLine{00045\ \ \ \ \ p.setRenderHint(QPainter::Antialiasing);\ \textcolor{comment}{//gladkie\ krawedzie\ strzalki\ bez\ schodkow}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{bool}\ forward\ =\ \mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\_speed}}\ >\ 0;}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{double}\ ratio\ =\ qAbs(\mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\_speed}})\ /\ 100.0;}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{int}\ red\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(30\ +\ 170\ *\ ratio);}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{int}\ green\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(200\ -\/\ 140\ *\ ratio);}
+\DoxyCodeLine{00052\ \ \ \ \ QColor\ dynamicColor(red,\ green,\ 60);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{int}\ midX\ \ \ \ =\ width()\ /\ 2;}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{int}\ fullH\ \ \ =\ height();}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{int}\ arrowH\ \ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(fullH\ *\ ratio);}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{int}\ headH\ \ \ =\ fullH/3;}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{int}\ stemW\ \ \ =\ qMax(6,\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(width()\ *\ 0.40));}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{int}\ headW\ \ \ =\ width()\ -\/\ 4;}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ p.setBrush(dynamicColor);}
+\DoxyCodeLine{00062\ \ \ \ \ p.setPen(Qt::NoPen);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{if}\ (forward)\ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Strzałka\ w\ górę\ —\ rośnie\ od\ dołu}}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ topY\ =\ fullH\ -\/\ arrowH;}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ headBase\ =\ topY\ +\ headH;}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ QPolygon\ head;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ head\ <<\ QPoint(midX,\ topY)}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ QPoint(midX\ -\/\ headW/2,\ headBase)}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ QPoint(midX\ +\ headW/2,\ headBase);}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ p.drawPolygon(head);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ p.drawRect(midX\ -\/\ stemW/2,\ headBase,\ stemW,\ fullH\ -\/\ headBase);}
+\DoxyCodeLine{00076\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ topY\ =\ arrowH;}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ headBase\ =\ topY\ -\/\ headH;}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ QPolygon\ head;}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ head\ <<\ QPoint(midX,\ topY)}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ QPoint(midX\ -\/\ headW/2,\ headBase)}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ QPoint(midX\ +\ headW/2,\ headBase);}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ p.drawPolygon(head);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ p.drawRect(midX\ -\/\ stemW/2,\ 0,\ stemW,\ headBase);}
+\DoxyCodeLine{00088\ \ \ \ \ \}}
+\DoxyCodeLine{00089\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classMotorArrowWidget_a61e0205a3d71ba41ea53dde6a0d70a34}\label{classMotorArrowWidget_a61e0205a3d71ba41ea53dde6a0d70a34} 
+\index{MotorArrowWidget@{MotorArrowWidget}!setSpeed@{setSpeed}}
+\index{setSpeed@{setSpeed}!MotorArrowWidget@{MotorArrowWidget}}
+\doxysubsubsection{\texorpdfstring{setSpeed()}{setSpeed()}}
+{\footnotesize\ttfamily void Motor\+Arrow\+Widget\+::set\+Speed (\begin{DoxyParamCaption}\item[{int}]{speed }\end{DoxyParamCaption})}
+
+
+
+Funckja ustalająca prędkość silnika dla widget\textquotesingle{}a. 
+
+Funkcja określa skalę wyświetlanej prędkości silnika przez widget oraz przyjmuje aktualną prędkość 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em speed} & -\/ aktualna prędkość silnika \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{MotorArrowWidget_8cpp_source_l00030}{30}} pliku \mbox{\hyperlink{MotorArrowWidget_8cpp_source}{Motor\+Arrow\+Widget.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\_speed}}\ =\ qBound(-\/100,\ speed,\ 100);}
+\DoxyCodeLine{00032\ \ \ \ \ update();}
+\DoxyCodeLine{00033\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classMotorArrowWidget_a09182af0cf80da323ba9c7fc815b902b}\label{classMotorArrowWidget_a09182af0cf80da323ba9c7fc815b902b} 
+\index{MotorArrowWidget@{MotorArrowWidget}!sizeHint@{sizeHint}}
+\index{sizeHint@{sizeHint}!MotorArrowWidget@{MotorArrowWidget}}
+\doxysubsubsection{\texorpdfstring{sizeHint()}{sizeHint()}}
+{\footnotesize\ttfamily QSize Motor\+Arrow\+Widget\+::size\+Hint (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{MotorArrowWidget_8hpp_source_l00011}{11}} pliku \mbox{\hyperlink{MotorArrowWidget_8hpp_source}{Motor\+Arrow\+Widget.\+hpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ QSize(40,\ 60);}
+\DoxyCodeLine{00013\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}\label{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630} 
+\index{MotorArrowWidget@{MotorArrowWidget}!m\_speed@{m\_speed}}
+\index{m\_speed@{m\_speed}!MotorArrowWidget@{MotorArrowWidget}}
+\doxysubsubsection{\texorpdfstring{m\_speed}{m\_speed}}
+{\footnotesize\ttfamily int Motor\+Arrow\+Widget\+::m\+\_\+speed = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{MotorArrowWidget_8hpp_source_l00017}{17}} pliku \mbox{\hyperlink{MotorArrowWidget_8hpp_source}{Motor\+Arrow\+Widget.\+hpp}}.
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{MotorArrowWidget_8hpp}{Motor\+Arrow\+Widget.\+hpp}}\item 
+\mbox{\hyperlink{MotorArrowWidget_8cpp}{Motor\+Arrow\+Widget.\+cpp}}\end{DoxyCompactItemize}

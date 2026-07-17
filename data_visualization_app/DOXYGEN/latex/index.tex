@@ -1,0 +1,109 @@
+\chapter{Projekt ARES – Autonomiczny Robot Elektroniczny Sumo}
+\hypertarget{index}{}\label{index}\index{Projekt ARES – Autonomiczny Robot Elektroniczny Sumo@{Projekt ARES – Autonomiczny Robot Elektroniczny Sumo}}
+\hypertarget{index_intro_sec}{}\doxysection{\texorpdfstring{Wprowadzenie}{Wprowadzenie}}\label{index_intro_sec}
+Projekt {\bfseries{ARES}} obejmuje wykonanie autonomicznego robota mobilnego klasy {\bfseries{Mini\+Sumo}} oraz dedykowanej aplikacji okienkowej {\bfseries{Panel Danych Wizualnych ARES}} napisanej w środowisku Qt. Robot został zaprojektowany do rywalizacji na arenie zgodnej z regulaminem {\itshape Robotic Arena}. Jego głównym celem jest lokalizacja przeciwnika, szybkie doprowadzenie do starcia i wypchnięcie go poza krawędź ringu, przy jednoczesnym autonomicznym unikaniu białej linii.
+
+{\itshape Projekt realizowany w ramach przedmiotów\+: Sterowniki Robotów oraz Wizualizacja Danych Sensorycznych.}
+
+\DoxyHorRuler{0}
+\hypertarget{index_arch_sec}{}\doxysection{\texorpdfstring{Architektura Systemu}{Architektura Systemu}}\label{index_arch_sec}
+System sterowania i wizualizacji robota ARES dzieli się na trzy główne warstwy\+:
+\begin{DoxyEnumerate}
+\item {\bfseries{Warstwa sprzętowa\+:}} Mikrokontroler, czujniki krawędzi oraz odległości, silniki, układy wykonawcze i zasilanie.
+\item {\bfseries{Warstwa sterowania (Firmware)\+:}} Autonomiczny program uruchomiony na Raspberry Pi Pico 2 WH, realizujący maszynę stanów walki.
+\item {\bfseries{Warstwa wizualizacji i komunikacji (Aplikacja Qt)\+:}} Panel PC łączący się przez Bluetooth Low Energy (BLE), służący do monitorowania sensorów w czasie rzeczywistym i debugowania.
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{index_hw_sec}{}\doxysection{\texorpdfstring{Specyfikacja Sprzętowa i Peryferia}{Specyfikacja Sprzętowa i Peryferia}}\label{index_hw_sec}
+Sercem robota jest mikrokontroler {\bfseries{Raspberry Pi Pico 2 WH}} (układ RP2350, ARM Cortex M33).\hypertarget{index_pins_sec}{}\doxysubsection{\texorpdfstring{Konfiguracja wyprowadzeń GPIO}{Konfiguracja wyprowadzeń GPIO}}\label{index_pins_sec}
+\tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Pin   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Tryb pracy   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Funkcja    }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Pin   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Tryb pracy   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Funkcja    }\\\cline{1-3}
+\endhead
+\PBS\centering {\bfseries{1}}   &USART0 TX   &Wysyłanie danych Bluetooth    \\\cline{1-3}
+\PBS\centering {\bfseries{2}}   &USART0 RX   &Odbieranie danych Bluetooth    \\\cline{1-3}
+\PBS\centering {\bfseries{10}}   &GPIO\+\_\+\+Output   &Silnik lewy – kierunek "{}do przodu"{}    \\\cline{1-3}
+\PBS\centering {\bfseries{11}}   &GPIO\+\_\+\+Output   &Silnik lewy – kierunek "{}do tyłu"{}    \\\cline{1-3}
+\PBS\centering {\bfseries{12}}   &PWM   &Silnik lewy – sygnał prędkości PWM    \\\cline{1-3}
+\PBS\centering {\bfseries{14}}   &PWM   &Silnik prawy – sygnał prędkości PWM    \\\cline{1-3}
+\PBS\centering {\bfseries{15}}   &GPIO\+\_\+\+Output   &Silnik prawy – kierunek "{}do tyłu"{}    \\\cline{1-3}
+\PBS\centering {\bfseries{16}}   &GPIO\+\_\+\+Output   &Silnik prawy – kierunek "{}do przodu"{}    \\\cline{1-3}
+\PBS\centering {\bfseries{19}}   &GPIO\+\_\+\+Input   &Start walki (przycisk / moduł startowy)    \\\cline{1-3}
+\PBS\centering {\bfseries{20}}   &GPIO\+\_\+\+Input   &Kill (koniec walki / stop awaryjny)    \\\cline{1-3}
+\PBS\centering {\bfseries{21-\/25}}   &GPIO\+\_\+\+Output   &Piny XSHUT 1-\/4 do sekwencyjnego adresowania czujników VL53\+L0X    \\\cline{1-3}
+\PBS\centering {\bfseries{26}}   &I2\+C0 SDA   &Dane z czujników odległości IR (ToF)    \\\cline{1-3}
+\PBS\centering {\bfseries{27}}   &I2\+C0 SCL   &Zegar magistrali I2C dla czujników odległości    \\\cline{1-3}
+\PBS\centering {\bfseries{31}}   &ADC\+\_\+\+IN   &Prawy fototranzystorowy czujnik linii    \\\cline{1-3}
+\PBS\centering {\bfseries{32}}   &ADC\+\_\+\+IN   &Lewy fototranzystorowy czujnik linii   \\\cline{1-3}
+\end{longtabu}
+\hypertarget{index_sub_hw_components}{}\doxysubsection{\texorpdfstring{Komponenty wykonawcze i pomiarowe}{Komponenty wykonawcze i pomiarowe}}\label{index_sub_hw_components}
+
+\begin{DoxyItemize}
+\item {\bfseries{Czujniki odległości (4 szt.)\+:}} VL53\+L0X (ToF, zasięg do 200 cm, interfejs I2C). Rozmieszczone jako 2 przednie i 2 skośne.
+\item {\bfseries{Czujniki krawędzi ringu\+:}} KTIR0711S (odbiciowe, wyjście analogowe ADC 12-\/bit).
+\item {\bfseries{Sterownik silników\+:}} TB6612\+FNG (prąd ciągły 1.\+2A na kanał, sterowanie kierunkiem + PWM).
+\item {\bfseries{Napęd\+:}} 2x Silniki DC N20-\/\+BT37 z przekładnią 210\+:1 (140 RPM, moment 3.\+6 kg·cm).
+\item {\bfseries{System ASS (Anti-\/\+Sumo System)\+:}} 2x serwomechanizmy MG90S Mikro rozkładające białe ekrany w celu zmylenia czujników przeciwnika.
+\item {\bfseries{Moduł startowy\+:}} Urządzenie zgodne z wymogami zawodów, zapobiegające falstartom (sterowane zdalnie przez sędziego).
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_fw_sec}{}\doxysection{\texorpdfstring{Logika i Oprogramowanie Robota}{Logika i Oprogramowanie Robota}}\label{index_fw_sec}
+Algorytm robota zaimplementowany jest w postaci maszyny stanów, która odpowiada za autonomiczny cykl walki\+:
+\begin{DoxyItemize}
+\item {\bfseries{Stan START\+:}} Inicjalizacja peryferiów (I2C, ADC, PWM), sekwencyjne nadawanie adresów I2C dla czujników VL53\+L0X za pomocą linii XSHUT, kalibracja czujników.
+\item {\bfseries{Stan WALKA\+:}} Aktywowany sygnałem z modułu startowego (piny logiczne w stanie 1,1). Robot przetwarza odczyty odległości i linii, realizując wybraną strategię walki. Następuje również opuszczenie skrzydeł systemu ASS za pomocą serwomechanizmów (PWM 50Hz). Prędkość silników jest skalowana w przedziale \mbox{[}0-\/100\%\mbox{]}.
+\item {\bfseries{Stan KONIEC\+:}} Zatrzymanie silników (stan STOP/\+Luz lub Hamulec) po otrzymaniu sygnału zatrzymania ze startera (piny w stanie 0,0).
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_app_sec}{}\doxysection{\texorpdfstring{Panel Danych Wizualnych (\+Aplikacja PC)}{Panel Danych Wizualnych (Aplikacja PC)}}\label{index_app_sec}
+Do monitorowania pracy robota w czasie rzeczywistym służy dedykowana aplikacja okienkowa napisana w frameworku {\bfseries{Qt}}.
+\begin{DoxyItemize}
+\item 
+\end{DoxyItemize}\hypertarget{index_app_features}{}\doxysubsection{\texorpdfstring{Główne funkcjonalności panelu\+:}{Główne funkcjonalności panelu:}}\label{index_app_features}
+
+\begin{DoxyItemize}
+\item {\bfseries{Wizualizacja ROBOT\+:}} Interaktywny widok prezentujący dane z sensorów odległości w formie kolorowych stożków o zmiennej długości oraz wektory pracy silników.
+\item {\bfseries{Wizualizacja ROAD\+:}} Śledzenie i rysowanie przebytej ścieżki robota na wirtualnej siatce o wymiarach 1x1 m.
+\item {\bfseries{Wykresy w czasie rzeczywistym\+:}} Dynamiczne wykresy przebiegu danych dla czujników odległości (TOF) oraz czujników odbiciowych linii (LINE DETECTORS).
+\item {\bfseries{Terminal i Logi (LOG)\+:}} Podgląd surowych danych i komunikatów debugujących wysyłanych z robota.
+\item {\bfseries{Zdalne sterowanie\+:}} Możliwość manualnego sterowania ruchem robota za pomocą przycisków kierunkowych lub własnych komend tekstowych.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_comm_sec}{}\doxysection{\texorpdfstring{Protokół Komunikacyjny}{Protokół Komunikacyjny}}\label{index_comm_sec}
+Komunikacja bezprzewodowa realizowana jest poprzez standard {\bfseries{Bluetooth Low Energy (BLE)}} z wykorzystaniem profilu {\bfseries{Nordic UART Service (NUS)}}.
+\begin{DoxyItemize}
+\item -\/ {\bfseries{UUID Usługi\+:}} {\ttfamily 6E400001-\/\+B5\+A3-\/\+F393-\/\+E0\+A9-\/\+E50\+E24\+DCCA9E}
+\item {\bfseries{Charakterystyka TX\+:}} {\ttfamily 6E400002-\/\+B5\+A3-\/\+F393-\/\+E0\+A9-\/\+E50\+E24\+DCCA9E}
+\item {\bfseries{Charakterystyka RX\+:}} {\ttfamily 6E400003-\/\+B5\+A3-\/\+F393-\/\+E0\+A9-\/\+E50\+E24\+DCCA9E}
+\end{DoxyItemize}\hypertarget{index_frame_sec}{}\doxysubsection{\texorpdfstring{Struktura Ramki Telemetrycznej}{Struktura Ramki Telemetrycznej}}\label{index_frame_sec}
+Robot nadaje dane cyklicznie w postaci ciągu znaków ASCII, gdzie sekcje są rozdzielone spacjami\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LINE\ a\ a\ IR\ b\ b\ b\ b\ MOTOR\ c\ c}
+
+\end{DoxyCode}
+
+\begin{DoxyItemize}
+\item {\bfseries{Zakresy przesyłanych wartości\+:}}
+\item {\ttfamily a} (czujniki linii ADC)\+: {\ttfamily 0} -\/ {\ttfamily 4095}
+\item {\ttfamily b} (czujniki odległości ToF \mbox{[}mm\mbox{]})\+: {\ttfamily 0} -\/ {\ttfamily 800}
+\item {\ttfamily c} (wypełnienie PWM silników \mbox{[}\%\mbox{]})\+: {\ttfamily -\/100} -\/ {\ttfamily 100} (wartości ujemne oznaczają jazdę wstecz)
+\item Integrity danych jest zapewnione sprzętowo przez sumy kontrolne CRC w warstwie BLE oraz programowo poprzez walidację składni ASCII w aplikacji Qt.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{index_author_sec}{}\doxysection{\texorpdfstring{Autorzy projektu}{Autorzy projektu}}\label{index_author_sec}
+
+\begin{DoxyItemize}
+\item {\bfseries{Jakub BORSUKIEWICZ}}
+\item {\bfseries{Jan FARBOTKO}} 
+\end{DoxyItemize}

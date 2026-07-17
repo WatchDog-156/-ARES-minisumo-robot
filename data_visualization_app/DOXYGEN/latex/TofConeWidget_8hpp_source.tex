@@ -1,0 +1,31 @@
+\doxysection{Tof\+Cone\+Widget.\+hpp}
+\hypertarget{TofConeWidget_8hpp_source}{}\label{TofConeWidget_8hpp_source}\index{TofConeWidget.hpp@{TofConeWidget.hpp}}
+\mbox{\hyperlink{TofConeWidget_8hpp}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ TOFCONEWIDGET\_H}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00002}00002\ \textcolor{preprocessor}{\#define\ TOFCONEWIDGET\_H}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QWidget>}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QPainter>}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00007}\mbox{\hyperlink{classTofConeWidget}{00007}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTofConeWidget}{TofConeWidget}}\ :\ \textcolor{keyword}{public}\ QWidget}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00008}00008\ \{}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00009}00009\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00010}00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00011}00011\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classTofConeWidget}{TofConeWidget}}(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00013}00013\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{setData}}(\textcolor{keywordtype}{int}\ distanceMm,\ \textcolor{keywordtype}{double}\ angleDeg\ =\ 0.0);}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00015}\mbox{\hyperlink{classTofConeWidget_a64634977399c7e055f9c5c95087e631f}{00015}}\ \ \ \ \ QSize\ \mbox{\hyperlink{classTofConeWidget_a64634977399c7e055f9c5c95087e631f}{sizeHint}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ QSize(80,\ 80);\ \}}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00017}00017\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00018}\mbox{\hyperlink{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350}{00018}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350}{m\_distance}}\ =\ 800;}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00019}\mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{00019}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{m\_angleDeg}}\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00021}00021\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00022}00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTofConeWidget_a4eb65a5f3ff7cc83b4f39aee24f2d336}{paintEvent}}(QPaintEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00023}00023\ \};}
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{TofConeWidget_8hpp_source_l00025}00025\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

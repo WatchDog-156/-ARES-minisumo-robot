@@ -1,0 +1,50 @@
+\doxysection{Rotated\+Label.\+cpp}
+\hypertarget{RotatedLabel_8cpp_source}{}\label{RotatedLabel_8cpp_source}\index{RotatedLabel.cpp@{RotatedLabel.cpp}}
+\mbox{\hyperlink{RotatedLabel_8cpp}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{RotatedLabel_8hpp}{RotatedLabel.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <QPainter>}}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00020}\mbox{\hyperlink{classRotatedLabel_a724ff0d442df92369310df710c9972ba}{00020}}\ \mbox{\hyperlink{classRotatedLabel_a724ff0d442df92369310df710c9972ba}{RotatedLabel::RotatedLabel}}(QWidget\ *parent)\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00021}00021\ \ \ \ \ :\ QWidget(parent)}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00022}00022\ \{}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00023}00023\ \ \ \ \ setAttribute(Qt::WA\_TranslucentBackground);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00024}00024\ \ \ \ \ setFixedSize(100,\ 100);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00025}00025\ \}}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00032}\mbox{\hyperlink{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}{00032}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}{RotatedLabel::setText}}(\textcolor{keyword}{const}\ QString\ \&text)\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00033}00033\ \{\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00034}00034\ \ \ \ \ \mbox{\hyperlink{classRotatedLabel_acc7598d06870984f80e3095f0f0471da}{m\_text}}\ =\ \mbox{\hyperlink{classRotatedLabel_ada4a99aaf4caab9536bcf7831a74b46d}{text}};\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00035}00035\ \ \ \ \ update();\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00036}00036\ \}}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00043}\mbox{\hyperlink{classRotatedLabel_a5fbeb9217720cf837bc0f56b8a2ea616}{00043}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRotatedLabel_a5fbeb9217720cf837bc0f56b8a2ea616}{RotatedLabel::setAngle}}(\textcolor{keywordtype}{double}\ angleDeg)\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00044}00044\ \{\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00045}00045\ \ \ \ \ \mbox{\hyperlink{classRotatedLabel_a0fd63b1c92f02fbdcc4d00ce965f095d}{m\_angle}}\ =\ angleDeg;\ \ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00046}00046\ \ \ \ \ update();\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00047}00047\ \}}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00055}\mbox{\hyperlink{classRotatedLabel_a7366514aa4dbca45c715cd66181ae3f4}{00055}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRotatedLabel_a7366514aa4dbca45c715cd66181ae3f4}{RotatedLabel::paintEvent}}(QPaintEvent\ *event)}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00056}00056\ \{}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00057}00057\ \ \ \ \ Q\_UNUSED(event);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00058}00058\ \ \ \ \ QPainter\ p(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00059}00059\ \ \ \ \ p.setRenderHint(QPainter::Antialiasing);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00061}00061\ \ \ \ \ p.translate(width()\ /\ 2.0,\ height()\ /\ 2.0);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00062}00062\ \ \ \ \ p.rotate(\mbox{\hyperlink{classRotatedLabel_a0fd63b1c92f02fbdcc4d00ce965f095d}{m\_angle}});}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00064}00064\ \ \ \ \ QRect\ r(-\/38,\ -\/13,\ 76,\ 26);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00066}00066\ \ \ \ \ p.setBrush(Qt::white);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00067}00067\ \ \ \ \ p.setPen(QPen(QColor(85,\ 85,\ 204),\ 2.0));}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00068}00068\ \ \ \ \ p.drawRoundedRect(r,\ 5,\ 5);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00070}00070\ \ \ \ \ p.setPen(Qt::black);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00071}00071\ \ \ \ \ QFont\ f;}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00072}00072\ \ \ \ \ f.setPointSize(8);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00073}00073\ \ \ \ \ p.setFont(f);}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00074}00074\ \ \ \ \ p.drawText(r,\ Qt::AlignCenter,\ \mbox{\hyperlink{classRotatedLabel_acc7598d06870984f80e3095f0f0471da}{m\_text}});}
+\DoxyCodeLine{\Hypertarget{RotatedLabel_8cpp_source_l00075}00075\ \}}
+
+\end{DoxyCode}

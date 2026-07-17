@@ -1,0 +1,387 @@
+\doxysection{Dokumentacja klasy To\+FChart}
+\hypertarget{classToFChart}{}\label{classToFChart}\index{ToFChart@{ToFChart}}
+
+
+{\ttfamily \#include $<$Tof\+Chart.\+hpp$>$}
+
+
+
+Diagram dziedziczenia dla To\+FChart
+% FIG 0
+
+
+Diagram współpracy dla To\+FChart\+:
+% FIG 1
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classToFChart_a8173171e5d949af53542a17dcc73312a}{To\+FChart}} (QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor nowego obiektu ToF Chart. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classToFChart_a91d0b4ba886b4f9270db8c5d29c9f811}{\texorpdfstring{$\sim$}{\string~}\+To\+FChart}} ()
+\begin{DoxyCompactList}\small\item\em Destruktor obiektu ToF Chart. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classToFChart_abfcd2447830c33e17a15fabf9b7b393a}{add\+Measurement}} (int tof1, int tof2, int tof3, int tof4)
+\begin{DoxyCompactList}\small\item\em Funkcja dodaje pomiary odległości do wykresu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classToFChart_a4c71d5e4e9efd82e06dae73407392861}{change\+Event}} (QEvent \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Funkcja do aktualizacji języka interfejsu graficznego. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Sloty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classToFChart_a5dea47f860a3d5a8e0fb67d1ebf50de5}{on\+Legend\+Marker\+Clicked}} ()
+\begin{DoxyCompactList}\small\item\em Zarządza wykresem po kliknięciu w znacznik legendy. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classUi_1_1ToFChart}{Ui\+::\+To\+FChart}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classToFChart_a320318ae88c18844a98249ea24aa998c}{ui}}
+\item 
+QValue\+Axis \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}} = nullptr
+\item 
+QValue\+Axis \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}} = nullptr
+\item 
+QChart \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}} = nullptr
+\item 
+QChart\+View \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classToFChart_a7feb341e0bfe00479bbc14152cccfbea}{chart\+View}} = nullptr
+\item 
+QLine\+Series \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}} \mbox{[}4\mbox{]}
+\item 
+QList$<$ QPointF $>$ \mbox{\hyperlink{classToFChart_a0ef5d21b2610a1f2197bf3ae8fafee25}{data\+Buffers}} \mbox{[}4\mbox{]}
+\item 
+int \mbox{\hyperlink{classToFChart_afea42ee5e301734b62afb6a8f2e363bc}{iteration}} = 0
+\item 
+const int \mbox{\hyperlink{classToFChart_ac0d967ab425d0b26af13f08812b4dfff}{max\+Points}} = 100
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00017}{17}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+
+
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classToFChart_a8173171e5d949af53542a17dcc73312a}\label{classToFChart_a8173171e5d949af53542a17dcc73312a} 
+\index{ToFChart@{ToFChart}!ToFChart@{ToFChart}}
+\index{ToFChart@{ToFChart}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{ToFChart()}{ToFChart()}}
+{\footnotesize\ttfamily To\+FChart\+::\+To\+FChart (\begin{DoxyParamCaption}\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor nowego obiektu ToF Chart. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em parent} & -\/ wskażnik na rodzica obiektu \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8cpp_source_l00020}{20}} pliku \mbox{\hyperlink{TofChart_8cpp_source}{Tof\+Chart.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00021\ \ \ \ \ :\ QWidget(parent)}
+\DoxyCodeLine{00022\ \ \ \ \ ,\ \mbox{\hyperlink{classToFChart_a320318ae88c18844a98249ea24aa998c}{ui}}(\textcolor{keyword}{new}\ \mbox{\hyperlink{classUi_1_1ToFChart}{Ui::ToFChart}})}
+\DoxyCodeLine{00023\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{classToFChart_a320318ae88c18844a98249ea24aa998c}{ui}}-\/>\mbox{\hyperlink{classUi__ToFChart_acc1e1f3df816e150d5677c7161a6ac8f}{setupUi}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}\ =\ \textcolor{keyword}{new}\ QChart();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}}\ =\ \textcolor{keyword}{new}\ QValueAxis();}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}}\ =\ \textcolor{keyword}{new}\ QValueAxis();}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ QList<QColor>\ colors\ =\ \{QColor(128,\ 0,\ 0),\ Qt::yellow,\ Qt::green,\ QColor(128,\ 0,\ 128)\};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ i\ =\ 0;\ i<4;\ ++i)\{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}[i]\ =\ \textcolor{keyword}{new}\ QLineSeries();}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}[i]-\/>setName(QString(\textcolor{stringliteral}{"{}ToF\ \%1"{}}).arg(i+1));}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}[i]-\/>setColor(colors[i]);}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}-\/>addSeries(\mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}[i]);}
+\DoxyCodeLine{00038\ \ \ \ \ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}}-\/>setRange(0,\ \mbox{\hyperlink{classToFChart_ac0d967ab425d0b26af13f08812b4dfff}{maxPoints}});}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}}-\/>setTitleText(tr(\textcolor{stringliteral}{"{}Probe"{}}));}
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}}-\/>setLabelFormat(\textcolor{stringliteral}{"{}\%d"{}});}
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}}-\/>setTickCount(11);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}}-\/>setRange(0,\ 800);}
+\DoxyCodeLine{00046\ \ \ \ \ \mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}}-\/>setTitleText(tr(\textcolor{stringliteral}{"{}Distance\ [mm]"{}}));}
+\DoxyCodeLine{00047\ \ \ \ \ \mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}}-\/>setLabelFormat(\textcolor{stringliteral}{"{}\%d"{}});}
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}}-\/>setTickCount(11);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}-\/>addAxis(\mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}},\ Qt::AlignBottom);}
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}-\/>addAxis(\mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}},\ Qt::AlignLeft);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 4;\ ++i)\{}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}[i]-\/>attachAxis(\mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}});}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}[i]-\/>attachAxis(\mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}});}
+\DoxyCodeLine{00056\ \ \ \ \ \}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}-\/>setTitle(tr(\textcolor{stringliteral}{"{}Measurement\ ToF\ sensors\ 1-\/4"{}}));}
+\DoxyCodeLine{00059\ \ \ \ \ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}-\/>legend()-\/>setVisible(\textcolor{keyword}{true});}
+\DoxyCodeLine{00060\ \ \ \ \ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}-\/>legend()-\/>setAlignment(Qt::AlignTop);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{for}(QLegendMarker\ *marker\ :\ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}-\/>legend()-\/>markers())\{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ connect(marker,\ \&QLegendMarker::clicked,\ \textcolor{keyword}{this},\ \&\mbox{\hyperlink{classToFChart_a5dea47f860a3d5a8e0fb67d1ebf50de5}{ToFChart::onLegendMarkerClicked}});}
+\DoxyCodeLine{00064\ \ \ \ \ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \mbox{\hyperlink{classToFChart_a7feb341e0bfe00479bbc14152cccfbea}{chartView}}\ =\ \textcolor{keyword}{new}\ QChartView(\mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}});}
+\DoxyCodeLine{00067\ \ \ \ \ \mbox{\hyperlink{classToFChart_a7feb341e0bfe00479bbc14152cccfbea}{chartView}}-\/>setRenderHint(QPainter::Antialiasing);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordflow}{if}\ (this-\/>layout()\ ==\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ QVBoxLayout\ *layout\ =\ \textcolor{keyword}{new}\ QVBoxLayout(\textcolor{keyword}{this});}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ layout-\/>setContentsMargins(0,50,0,0);}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ layout-\/>addWidget(\mbox{\hyperlink{classToFChart_a7feb341e0bfe00479bbc14152cccfbea}{chartView}});}
+\DoxyCodeLine{00073\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ this-\/>layout()-\/>addWidget(\mbox{\hyperlink{classToFChart_a7feb341e0bfe00479bbc14152cccfbea}{chartView}});}
+\DoxyCodeLine{00075\ \ \ \ \ \}}
+\DoxyCodeLine{00076\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classToFChart_a91d0b4ba886b4f9270db8c5d29c9f811}\label{classToFChart_a91d0b4ba886b4f9270db8c5d29c9f811} 
+\index{ToFChart@{ToFChart}!````~ToFChart@{\texorpdfstring{$\sim$}{\string~}ToFChart}}
+\index{````~ToFChart@{\texorpdfstring{$\sim$}{\string~}ToFChart}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}ToFChart()}{\string~ToFChart()}}
+{\footnotesize\ttfamily To\+FChart\+::\texorpdfstring{$\sim$}{\string~}\+To\+FChart (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destruktor obiektu ToF Chart. 
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8cpp_source_l00082}{82}} pliku \mbox{\hyperlink{TofChart_8cpp_source}{Tof\+Chart.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keyword}{delete}\ \mbox{\hyperlink{classToFChart_a320318ae88c18844a98249ea24aa998c}{ui}};}
+\DoxyCodeLine{00084\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classToFChart_abfcd2447830c33e17a15fabf9b7b393a}\label{classToFChart_abfcd2447830c33e17a15fabf9b7b393a} 
+\index{ToFChart@{ToFChart}!addMeasurement@{addMeasurement}}
+\index{addMeasurement@{addMeasurement}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{addMeasurement()}{addMeasurement()}}
+{\footnotesize\ttfamily void To\+FChart\+::add\+Measurement (\begin{DoxyParamCaption}\item[{int}]{tof1,  }\item[{int}]{tof2,  }\item[{int}]{tof3,  }\item[{int}]{tof4 }\end{DoxyParamCaption})}
+
+
+
+Funkcja dodaje pomiary odległości do wykresu. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em tof1} & -\/ pomiar z czujnika tof1 (lewy) \\
+\hline
+\mbox{\texttt{ in}}  & {\em tof2} & -\/ pomiar z czujnika tof2 (lewy przód) \\
+\hline
+\mbox{\texttt{ in}}  & {\em tof3} & -\/ pomiar z czujnika tof3 (prawy przód) \\
+\hline
+\mbox{\texttt{ in}}  & {\em tof4} & -\/ pomiar z czujnika tof4 (prawy) \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8cpp_source_l00122}{122}} pliku \mbox{\hyperlink{TofChart_8cpp_source}{Tof\+Chart.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00123\ \{}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{int}\ values[]\ =\ \{tof1,\ tof2,\ tof3,\ tof4\};}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ i\ =\ 0;\ i<4;\ ++i)\{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_a0ef5d21b2610a1f2197bf3ae8fafee25}{dataBuffers}}[i].append(QPointF(\mbox{\hyperlink{classToFChart_afea42ee5e301734b62afb6a8f2e363bc}{iteration}},\ values[i]));}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classToFChart_a0ef5d21b2610a1f2197bf3ae8fafee25}{dataBuffers}}[i].size()\ >\ \mbox{\hyperlink{classToFChart_ac0d967ab425d0b26af13f08812b4dfff}{maxPoints}})\ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_a0ef5d21b2610a1f2197bf3ae8fafee25}{dataBuffers}}[i].removeFirst();}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}[i]-\/>replace(\mbox{\hyperlink{classToFChart_a0ef5d21b2610a1f2197bf3ae8fafee25}{dataBuffers}}[i]);}
+\DoxyCodeLine{00134\ \ \ \ \ \}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \ \ \mbox{\hyperlink{classToFChart_afea42ee5e301734b62afb6a8f2e363bc}{iteration}}++;}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classToFChart_afea42ee5e301734b62afb6a8f2e363bc}{iteration}}\ >\ \mbox{\hyperlink{classToFChart_ac0d967ab425d0b26af13f08812b4dfff}{maxPoints}})\ \{}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}}-\/>setRange(\mbox{\hyperlink{classToFChart_afea42ee5e301734b62afb6a8f2e363bc}{iteration}}\ -\/\ \mbox{\hyperlink{classToFChart_ac0d967ab425d0b26af13f08812b4dfff}{maxPoints}},\ \mbox{\hyperlink{classToFChart_afea42ee5e301734b62afb6a8f2e363bc}{iteration}});}
+\DoxyCodeLine{00140\ \ \ \ \ \}}
+\DoxyCodeLine{00141\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classToFChart_a4c71d5e4e9efd82e06dae73407392861}\label{classToFChart_a4c71d5e4e9efd82e06dae73407392861} 
+\index{ToFChart@{ToFChart}!changeEvent@{changeEvent}}
+\index{changeEvent@{changeEvent}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{changeEvent()}{changeEvent()}}
+{\footnotesize\ttfamily void To\+FChart\+::change\+Event (\begin{DoxyParamCaption}\item[{QEvent \texorpdfstring{$\ast$}{*}}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Funkcja do aktualizacji języka interfejsu graficznego. 
+
+Funkcja reaguje na zdarzenie QEvent\+::\+Language\+Change, które jest wysyłane, gdy w aplikacji zostanie zainstalowany nowy obiekt QTranslator. \texorpdfstring{$\ast$}{*} 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em event} & -\/ wskaźnik na obiekt zdarzenia \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8cpp_source_l00150}{150}} pliku \mbox{\hyperlink{TofChart_8cpp_source}{Tof\+Chart.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordflow}{if}(event-\/>type()\ ==\ QEvent::LanguageChange)\ \{}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_a320318ae88c18844a98249ea24aa998c}{ui}}-\/>\mbox{\hyperlink{classUi__ToFChart_a1d088ef7e544b558ce36f0a829e0e33f}{retranslateUi}}(\textcolor{keyword}{this});\ }
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}{chart}}-\/>setTitle(tr(\textcolor{stringliteral}{"{}Measurement\ ToF\ sensors\ 1-\/4"{}}));}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}{axisX}}-\/>setTitleText(tr(\textcolor{stringliteral}{"{}Probe"{}}));}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}{axisY}}-\/>setTitleText(tr(\textcolor{stringliteral}{"{}Distance\ [mm]"{}}));}
+\DoxyCodeLine{00157\ \ \ \ \ \}}
+\DoxyCodeLine{00158\ \ \ \ \ QWidget::changeEvent(event);\ }
+\DoxyCodeLine{00159\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classToFChart_a5dea47f860a3d5a8e0fb67d1ebf50de5}\label{classToFChart_a5dea47f860a3d5a8e0fb67d1ebf50de5} 
+\index{ToFChart@{ToFChart}!onLegendMarkerClicked@{onLegendMarkerClicked}}
+\index{onLegendMarkerClicked@{onLegendMarkerClicked}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{onLegendMarkerClicked}{onLegendMarkerClicked}}
+{\footnotesize\ttfamily void To\+FChart\+::on\+Legend\+Marker\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+
+
+Zarządza wykresem po kliknięciu w znacznik legendy. 
+
+Zarządza wykresem, gdy kliknięto na znacznik legendy któregoś z wykresów 
+
+Definicja w linii \mbox{\hyperlink{TofChart_8cpp_source_l00091}{91}} pliku \mbox{\hyperlink{TofChart_8cpp_source}{Tof\+Chart.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00092\ \ \ \ \ QLegendMarker*\ marker\ =\ qobject\_cast<QLegendMarker*>(sender());}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordflow}{if}\ (!marker)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ QAbstractSeries\ *\mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}\ =\ marker-\/>series();}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}})\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{bool}\ isVisible\ =\ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}-\/>isVisible();}
+\DoxyCodeLine{00099\ \ \ \ \ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}-\/>setVisible(!isVisible);}
+\DoxyCodeLine{00100\ \ \ \ \ marker-\/>setVisible(\textcolor{keyword}{true});}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ qreal\ alpha\ =\ \mbox{\hyperlink{classToFChart_ab9229a7c90a246017ab33597961a7791}{series}}-\/>isVisible()\ ?\ 1.0\ :\ 0.4;}
+\DoxyCodeLine{00103\ \ \ \ \ QColor\ color\ =\ marker-\/>labelBrush().color();}
+\DoxyCodeLine{00104\ \ \ \ \ color.setAlphaF(alpha);}
+\DoxyCodeLine{00105\ \ \ \ \ marker-\/>setLabelBrush(QBrush(color));}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ QBrush\ brush\ =\ marker-\/>brush();}
+\DoxyCodeLine{00108\ \ \ \ \ QColor\ brushColor\ =\ brush.color();}
+\DoxyCodeLine{00109\ \ \ \ \ brushColor.setAlphaF(alpha);}
+\DoxyCodeLine{00110\ \ \ \ \ brush.setColor(brushColor);}
+\DoxyCodeLine{00111\ \ \ \ \ marker-\/>setBrush(brush);}
+\DoxyCodeLine{00112\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3}\label{classToFChart_a1cb57b4e3fc39c54fb04ec9728a5d7f3} 
+\index{ToFChart@{ToFChart}!axisX@{axisX}}
+\index{axisX@{axisX}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{axisX}{axisX}}
+{\footnotesize\ttfamily QValue\+Axis\texorpdfstring{$\ast$}{*} To\+FChart\+::axisX = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00035}{35}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+\Hypertarget{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba}\label{classToFChart_a25cdd0deb4f455d7edc52a682d5a25ba} 
+\index{ToFChart@{ToFChart}!axisY@{axisY}}
+\index{axisY@{axisY}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{axisY}{axisY}}
+{\footnotesize\ttfamily QValue\+Axis\texorpdfstring{$\ast$}{*} To\+FChart\+::axisY = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00036}{36}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+\Hypertarget{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6}\label{classToFChart_a51ad5643f74fe14f061d5069c5ece8c6} 
+\index{ToFChart@{ToFChart}!chart@{chart}}
+\index{chart@{chart}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{chart}{chart}}
+{\footnotesize\ttfamily QChart\texorpdfstring{$\ast$}{*} To\+FChart\+::chart = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00037}{37}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+\Hypertarget{classToFChart_a7feb341e0bfe00479bbc14152cccfbea}\label{classToFChart_a7feb341e0bfe00479bbc14152cccfbea} 
+\index{ToFChart@{ToFChart}!chartView@{chartView}}
+\index{chartView@{chartView}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{chartView}{chartView}}
+{\footnotesize\ttfamily QChart\+View\texorpdfstring{$\ast$}{*} To\+FChart\+::chart\+View = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00038}{38}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+\Hypertarget{classToFChart_a0ef5d21b2610a1f2197bf3ae8fafee25}\label{classToFChart_a0ef5d21b2610a1f2197bf3ae8fafee25} 
+\index{ToFChart@{ToFChart}!dataBuffers@{dataBuffers}}
+\index{dataBuffers@{dataBuffers}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{dataBuffers}{dataBuffers}}
+{\footnotesize\ttfamily QList$<$QPointF$>$ To\+FChart\+::data\+Buffers\mbox{[}4\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00040}{40}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+\Hypertarget{classToFChart_afea42ee5e301734b62afb6a8f2e363bc}\label{classToFChart_afea42ee5e301734b62afb6a8f2e363bc} 
+\index{ToFChart@{ToFChart}!iteration@{iteration}}
+\index{iteration@{iteration}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{iteration}{iteration}}
+{\footnotesize\ttfamily int To\+FChart\+::iteration = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00041}{41}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+\Hypertarget{classToFChart_ac0d967ab425d0b26af13f08812b4dfff}\label{classToFChart_ac0d967ab425d0b26af13f08812b4dfff} 
+\index{ToFChart@{ToFChart}!maxPoints@{maxPoints}}
+\index{maxPoints@{maxPoints}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{maxPoints}{maxPoints}}
+{\footnotesize\ttfamily const int To\+FChart\+::max\+Points = 100\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00042}{42}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+\Hypertarget{classToFChart_ab9229a7c90a246017ab33597961a7791}\label{classToFChart_ab9229a7c90a246017ab33597961a7791} 
+\index{ToFChart@{ToFChart}!series@{series}}
+\index{series@{series}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{series}{series}}
+{\footnotesize\ttfamily QLine\+Series\texorpdfstring{$\ast$}{*} To\+FChart\+::series\mbox{[}4\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00039}{39}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+\Hypertarget{classToFChart_a320318ae88c18844a98249ea24aa998c}\label{classToFChart_a320318ae88c18844a98249ea24aa998c} 
+\index{ToFChart@{ToFChart}!ui@{ui}}
+\index{ui@{ui}!ToFChart@{ToFChart}}
+\doxysubsubsection{\texorpdfstring{ui}{ui}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUi_1_1ToFChart}{Ui\+::\+To\+FChart}}\texorpdfstring{$\ast$}{*} To\+FChart\+::ui\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofChart_8hpp_source_l00034}{34}} pliku \mbox{\hyperlink{TofChart_8hpp_source}{Tof\+Chart.\+hpp}}.
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{TofChart_8hpp}{Tof\+Chart.\+hpp}}\item 
+\mbox{\hyperlink{TofChart_8cpp}{Tof\+Chart.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,210 @@
+\doxysection{Dokumentacja klasy Tof\+Cone\+Widget}
+\hypertarget{classTofConeWidget}{}\label{classTofConeWidget}\index{TofConeWidget@{TofConeWidget}}
+
+
+{\ttfamily \#include $<$Tof\+Cone\+Widget.\+hpp$>$}
+
+
+
+Diagram dziedziczenia dla Tof\+Cone\+Widget
+% FIG 0
+
+
+Diagram współpracy dla Tof\+Cone\+Widget\+:
+% FIG 1
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classTofConeWidget_a6c14f479888188da9c1a408b7638c89a}{Tof\+Cone\+Widget}} (QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstruktor nowego obiektu \doxylink{classTofConeWidget}{Tof\+Cone\+Widget}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}{set\+Data}} (int distance\+Mm, double angle\+Deg=0.\+0)
+\begin{DoxyCompactList}\small\item\em Funkcja przyjmująca wartość czujnika i ustalająca kąt. \end{DoxyCompactList}\item 
+QSize \mbox{\hyperlink{classTofConeWidget_a64634977399c7e055f9c5c95087e631f}{size\+Hint}} () const override
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classTofConeWidget_a4eb65a5f3ff7cc83b4f39aee24f2d336}{paint\+Event}} (QPaint\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Funkcja rysująca stożek. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350}{m\+\_\+distance}} = 800
+\item 
+double \mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{m\+\_\+angle\+Deg}} = 0.\+0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+
+
+Definicja w linii \mbox{\hyperlink{TofConeWidget_8hpp_source_l00007}{7}} pliku \mbox{\hyperlink{TofConeWidget_8hpp_source}{Tof\+Cone\+Widget.\+hpp}}.
+
+
+
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classTofConeWidget_a6c14f479888188da9c1a408b7638c89a}\label{classTofConeWidget_a6c14f479888188da9c1a408b7638c89a} 
+\index{TofConeWidget@{TofConeWidget}!TofConeWidget@{TofConeWidget}}
+\index{TofConeWidget@{TofConeWidget}!TofConeWidget@{TofConeWidget}}
+\doxysubsubsection{\texorpdfstring{TofConeWidget()}{TofConeWidget()}}
+{\footnotesize\ttfamily Tof\+Cone\+Widget\+::\+Tof\+Cone\+Widget (\begin{DoxyParamCaption}\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstruktor nowego obiektu \doxylink{classTofConeWidget}{Tof\+Cone\+Widget}. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em parent} & -\/ wskaźnik na rodzica obiektu \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{TofConeWidget_8cpp_source_l00020}{20}} pliku \mbox{\hyperlink{TofConeWidget_8cpp_source}{Tof\+Cone\+Widget.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ QWidget(parent)}
+\DoxyCodeLine{00021\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ setAttribute(Qt::WA\_TranslucentBackground);}
+\DoxyCodeLine{00023\ \ \ \ \ setSizePolicy(QSizePolicy::Expanding,\ QSizePolicy::Expanding);}
+\DoxyCodeLine{00024\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classTofConeWidget_a4eb65a5f3ff7cc83b4f39aee24f2d336}\label{classTofConeWidget_a4eb65a5f3ff7cc83b4f39aee24f2d336} 
+\index{TofConeWidget@{TofConeWidget}!paintEvent@{paintEvent}}
+\index{paintEvent@{paintEvent}!TofConeWidget@{TofConeWidget}}
+\doxysubsubsection{\texorpdfstring{paintEvent()}{paintEvent()}}
+{\footnotesize\ttfamily void Tof\+Cone\+Widget\+::paint\+Event (\begin{DoxyParamCaption}\item[{QPaint\+Event \texorpdfstring{$\ast$}{*}}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Funkcja rysująca stożek. 
+
+Funkcja rysuje i wyświetla widget stożka na podstawie wartości odległości z czujnika oraz zadanego kąta 
+
+Definicja w linii \mbox{\hyperlink{TofConeWidget_8cpp_source_l00047}{47}} pliku \mbox{\hyperlink{TofConeWidget_8cpp_source}{Tof\+Cone\+Widget.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00048\ \{}
+\DoxyCodeLine{00049\ \ \ \ \ QPainter\ p(\textcolor{keyword}{this});}
+\DoxyCodeLine{00050\ \ \ \ \ p.setRenderHint(QPainter::Antialiasing);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ maxLength\ =\ height()\ *\ 0.92;}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ halfAngle\ =\ 12.0;}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{double}\ ratio\ =\ qBound(0.0,\ \mbox{\hyperlink{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350}{m\_distance}}\ /\ 800.0,\ 1.0);}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ coneLength\ =\ maxLength\ *\ (0.10\ +\ 0.90\ *\ ratio);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ QPointF\ top(width()\ /\ 2.0,\ height()\ -\/\ 4);}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{double}\ rad1\ =\ qDegreesToRadians(-\/90.0\ +\ \mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{m\_angleDeg}}\ -\/\ halfAngle);}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{double}\ rad2\ =\ qDegreesToRadians(-\/90.0\ +\ \mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{m\_angleDeg}}\ +\ halfAngle);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ QPointF\ p1(top.x()\ +\ coneLength\ *\ cos(rad1),\ top.y()\ +\ coneLength\ *\ sin(rad1));}
+\DoxyCodeLine{00064\ \ \ \ \ QPointF\ p2(top.x()\ +\ coneLength\ *\ cos(rad2),\ top.y()\ +\ coneLength\ *\ sin(rad2));}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ QPainterPath\ path;}
+\DoxyCodeLine{00067\ \ \ \ \ path.moveTo(top);}
+\DoxyCodeLine{00068\ \ \ \ \ path.lineTo(p1);}
+\DoxyCodeLine{00069\ \ \ \ \ path.lineTo(p2);}
+\DoxyCodeLine{00070\ \ \ \ \ path.closeSubpath();}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{int}\ red\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}((1.0\ -\/\ ratio)\ *\ 220);}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{int}\ green\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(ratio\ *\ 180);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ QColor\ fill(red,\ green,\ 50,\ 200);}
+\DoxyCodeLine{00076\ \ \ \ \ QColor\ border\ =\ fill.darker(140);}
+\DoxyCodeLine{00077\ \ \ \ \ border.setAlpha(255);}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ p.setBrush(fill);}
+\DoxyCodeLine{00080\ \ \ \ \ p.setPen(QPen(border,\ 1.2));}
+\DoxyCodeLine{00081\ \ \ \ \ p.drawPath(path);}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ p.setBrush(border);}
+\DoxyCodeLine{00084\ \ \ \ \ p.setPen(Qt::NoPen);}
+\DoxyCodeLine{00085\ \ \ \ \ p.drawEllipse(top,\ 3.0,\ 3.0);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb}\label{classTofConeWidget_aaacc0caa56d1529079233fbeb6430cdb} 
+\index{TofConeWidget@{TofConeWidget}!setData@{setData}}
+\index{setData@{setData}!TofConeWidget@{TofConeWidget}}
+\doxysubsubsection{\texorpdfstring{setData()}{setData()}}
+{\footnotesize\ttfamily void Tof\+Cone\+Widget\+::set\+Data (\begin{DoxyParamCaption}\item[{int}]{distance\+Mm,  }\item[{double}]{angle\+Deg = {\ttfamily 0.0} }\end{DoxyParamCaption})}
+
+
+
+Funkcja przyjmująca wartość czujnika i ustalająca kąt. 
+
+Funkcja przyjmuje wartość wysyłaną przez czujnik i ustalająca kąt rysowania stożków
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em distance\+Mm} & -\/ wartość długości odczytywanej z czujnika w mm \\
+\hline
+\mbox{\texttt{ in}}  & {\em angle\+Deg} & -\/ kąt rysowania stożka w stopniach \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{TofConeWidget_8cpp_source_l00034}{34}} pliku \mbox{\hyperlink{TofConeWidget_8cpp_source}{Tof\+Cone\+Widget.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00035\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350}{m\_distance}}\ =\ qBound(0,\ distanceMm,\ 800);}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}{m\_angleDeg}}\ =\ angleDeg;}
+\DoxyCodeLine{00038\ \ \ \ \ update();}
+\DoxyCodeLine{00039\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classTofConeWidget_a64634977399c7e055f9c5c95087e631f}\label{classTofConeWidget_a64634977399c7e055f9c5c95087e631f} 
+\index{TofConeWidget@{TofConeWidget}!sizeHint@{sizeHint}}
+\index{sizeHint@{sizeHint}!TofConeWidget@{TofConeWidget}}
+\doxysubsubsection{\texorpdfstring{sizeHint()}{sizeHint()}}
+{\footnotesize\ttfamily QSize Tof\+Cone\+Widget\+::size\+Hint (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofConeWidget_8hpp_source_l00015}{15}} pliku \mbox{\hyperlink{TofConeWidget_8hpp_source}{Tof\+Cone\+Widget.\+hpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00015\ \{\ \textcolor{keywordflow}{return}\ QSize(80,\ 80);\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7}\label{classTofConeWidget_ae15f3b444334a0d0849f362ccfe9a4b7} 
+\index{TofConeWidget@{TofConeWidget}!m\_angleDeg@{m\_angleDeg}}
+\index{m\_angleDeg@{m\_angleDeg}!TofConeWidget@{TofConeWidget}}
+\doxysubsubsection{\texorpdfstring{m\_angleDeg}{m\_angleDeg}}
+{\footnotesize\ttfamily double Tof\+Cone\+Widget\+::m\+\_\+angle\+Deg = 0.\+0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofConeWidget_8hpp_source_l00019}{19}} pliku \mbox{\hyperlink{TofConeWidget_8hpp_source}{Tof\+Cone\+Widget.\+hpp}}.
+
+\Hypertarget{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350}\label{classTofConeWidget_a2909d5142c0585240bb1be623e6e2350} 
+\index{TofConeWidget@{TofConeWidget}!m\_distance@{m\_distance}}
+\index{m\_distance@{m\_distance}!TofConeWidget@{TofConeWidget}}
+\doxysubsubsection{\texorpdfstring{m\_distance}{m\_distance}}
+{\footnotesize\ttfamily int Tof\+Cone\+Widget\+::m\+\_\+distance = 800\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{TofConeWidget_8hpp_source_l00018}{18}} pliku \mbox{\hyperlink{TofConeWidget_8hpp_source}{Tof\+Cone\+Widget.\+hpp}}.
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{TofConeWidget_8hpp}{Tof\+Cone\+Widget.\+hpp}}\item 
+\mbox{\hyperlink{TofConeWidget_8cpp}{Tof\+Cone\+Widget.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,236 @@
+\doxysection{Dokumentacja klasy Rotated\+Label}
+\hypertarget{classRotatedLabel}{}\label{classRotatedLabel}\index{RotatedLabel@{RotatedLabel}}
+
+
+{\ttfamily \#include $<$Rotated\+Label.\+hpp$>$}
+
+
+
+Diagram dziedziczenia dla Rotated\+Label
+% FIG 0
+
+
+Diagram współpracy dla Rotated\+Label\+:
+% FIG 1
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classRotatedLabel_a724ff0d442df92369310df710c9972ba}{Rotated\+Label}} (QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Konstuktor nowego obiektu \doxylink{classRotatedLabel}{Rotated\+Label}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}{set\+Text}} (const QString \&\mbox{\hyperlink{classRotatedLabel_ada4a99aaf4caab9536bcf7831a74b46d}{text}})
+\begin{DoxyCompactList}\small\item\em Funkcja ustawiająca text widgetu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRotatedLabel_a5fbeb9217720cf837bc0f56b8a2ea616}{set\+Angle}} (double deg)
+\begin{DoxyCompactList}\small\item\em Funkcja ustalająca kąt ustawienia widgetu. \end{DoxyCompactList}\item 
+QString \mbox{\hyperlink{classRotatedLabel_ada4a99aaf4caab9536bcf7831a74b46d}{text}} () const
+\item 
+double \mbox{\hyperlink{classRotatedLabel_a413cefe74757d378451fae02890888a5}{angle}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classRotatedLabel_a7366514aa4dbca45c715cd66181ae3f4}{paint\+Event}} (QPaint\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Funkcja rysująca widgety dla czujników tof. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+QString \mbox{\hyperlink{classRotatedLabel_acc7598d06870984f80e3095f0f0471da}{m\+\_\+text}}
+\item 
+double \mbox{\hyperlink{classRotatedLabel_a0fd63b1c92f02fbdcc4d00ce965f095d}{m\+\_\+angle}} = 0.\+0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8hpp_source_l00007}{7}} pliku \mbox{\hyperlink{RotatedLabel_8hpp_source}{Rotated\+Label.\+hpp}}.
+
+
+
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classRotatedLabel_a724ff0d442df92369310df710c9972ba}\label{classRotatedLabel_a724ff0d442df92369310df710c9972ba} 
+\index{RotatedLabel@{RotatedLabel}!RotatedLabel@{RotatedLabel}}
+\index{RotatedLabel@{RotatedLabel}!RotatedLabel@{RotatedLabel}}
+\doxysubsubsection{\texorpdfstring{RotatedLabel()}{RotatedLabel()}}
+{\footnotesize\ttfamily Rotated\+Label\+::\+Rotated\+Label (\begin{DoxyParamCaption}\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Konstuktor nowego obiektu \doxylink{classRotatedLabel}{Rotated\+Label}. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em parent} & -\/ wskaźnik na rodzica obiektu \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8cpp_source_l00020}{20}} pliku \mbox{\hyperlink{RotatedLabel_8cpp_source}{Rotated\+Label.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00021\ \ \ \ \ :\ QWidget(parent)}
+\DoxyCodeLine{00022\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ setAttribute(Qt::WA\_TranslucentBackground);}
+\DoxyCodeLine{00024\ \ \ \ \ setFixedSize(100,\ 100);}
+\DoxyCodeLine{00025\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classRotatedLabel_a413cefe74757d378451fae02890888a5}\label{classRotatedLabel_a413cefe74757d378451fae02890888a5} 
+\index{RotatedLabel@{RotatedLabel}!angle@{angle}}
+\index{angle@{angle}!RotatedLabel@{RotatedLabel}}
+\doxysubsubsection{\texorpdfstring{angle()}{angle()}}
+{\footnotesize\ttfamily double Rotated\+Label\+::angle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8hpp_source_l00018}{18}} pliku \mbox{\hyperlink{RotatedLabel_8hpp_source}{Rotated\+Label.\+hpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00018\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classRotatedLabel_a0fd63b1c92f02fbdcc4d00ce965f095d}{m\_angle}};\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classRotatedLabel_a7366514aa4dbca45c715cd66181ae3f4}\label{classRotatedLabel_a7366514aa4dbca45c715cd66181ae3f4} 
+\index{RotatedLabel@{RotatedLabel}!paintEvent@{paintEvent}}
+\index{paintEvent@{paintEvent}!RotatedLabel@{RotatedLabel}}
+\doxysubsubsection{\texorpdfstring{paintEvent()}{paintEvent()}}
+{\footnotesize\ttfamily void Rotated\+Label\+::paint\+Event (\begin{DoxyParamCaption}\item[{QPaint\+Event \texorpdfstring{$\ast$}{*}}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Funkcja rysująca widgety dla czujników tof. 
+
+Funkcja rysuje widgety pod odpowiednim kątem i z zadaną nazwą 
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em event} & -\/ szczegóły zdarzenia rysowania \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8cpp_source_l00055}{55}} pliku \mbox{\hyperlink{RotatedLabel_8cpp_source}{Rotated\+Label.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00056\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ Q\_UNUSED(event);}
+\DoxyCodeLine{00058\ \ \ \ \ QPainter\ p(\textcolor{keyword}{this});}
+\DoxyCodeLine{00059\ \ \ \ \ p.setRenderHint(QPainter::Antialiasing);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ p.translate(width()\ /\ 2.0,\ height()\ /\ 2.0);}
+\DoxyCodeLine{00062\ \ \ \ \ p.rotate(\mbox{\hyperlink{classRotatedLabel_a0fd63b1c92f02fbdcc4d00ce965f095d}{m\_angle}});}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ QRect\ r(-\/38,\ -\/13,\ 76,\ 26);}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ p.setBrush(Qt::white);}
+\DoxyCodeLine{00067\ \ \ \ \ p.setPen(QPen(QColor(85,\ 85,\ 204),\ 2.0));}
+\DoxyCodeLine{00068\ \ \ \ \ p.drawRoundedRect(r,\ 5,\ 5);}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ p.setPen(Qt::black);}
+\DoxyCodeLine{00071\ \ \ \ \ QFont\ f;}
+\DoxyCodeLine{00072\ \ \ \ \ f.setPointSize(8);}
+\DoxyCodeLine{00073\ \ \ \ \ p.setFont(f);}
+\DoxyCodeLine{00074\ \ \ \ \ p.drawText(r,\ Qt::AlignCenter,\ \mbox{\hyperlink{classRotatedLabel_acc7598d06870984f80e3095f0f0471da}{m\_text}});}
+\DoxyCodeLine{00075\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classRotatedLabel_a5fbeb9217720cf837bc0f56b8a2ea616}\label{classRotatedLabel_a5fbeb9217720cf837bc0f56b8a2ea616} 
+\index{RotatedLabel@{RotatedLabel}!setAngle@{setAngle}}
+\index{setAngle@{setAngle}!RotatedLabel@{RotatedLabel}}
+\doxysubsubsection{\texorpdfstring{setAngle()}{setAngle()}}
+{\footnotesize\ttfamily void Rotated\+Label\+::set\+Angle (\begin{DoxyParamCaption}\item[{double}]{angle\+Deg }\end{DoxyParamCaption})}
+
+
+
+Funkcja ustalająca kąt ustawienia widgetu. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em angle\+Deg} & -\/ kąt ustawiena widgetu w stopniach \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8cpp_source_l00043}{43}} pliku \mbox{\hyperlink{RotatedLabel_8cpp_source}{Rotated\+Label.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00044\ \{\ }
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{classRotatedLabel_a0fd63b1c92f02fbdcc4d00ce965f095d}{m\_angle}}\ =\ angleDeg;\ \ }
+\DoxyCodeLine{00046\ \ \ \ \ update();\ }
+\DoxyCodeLine{00047\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b}\label{classRotatedLabel_a202a00922e6f899953b9aedae4a8a73b} 
+\index{RotatedLabel@{RotatedLabel}!setText@{setText}}
+\index{setText@{setText}!RotatedLabel@{RotatedLabel}}
+\doxysubsubsection{\texorpdfstring{setText()}{setText()}}
+{\footnotesize\ttfamily void Rotated\+Label\+::set\+Text (\begin{DoxyParamCaption}\item[{const QString \&}]{text }\end{DoxyParamCaption})}
+
+
+
+Funkcja ustawiająca text widgetu. 
+
+
+\begin{DoxyParams}[1]{Parametry}
+\mbox{\texttt{ in}}  & {\em text} & -\/ nazwa widgetu \\
+\hline
+\end{DoxyParams}
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8cpp_source_l00032}{32}} pliku \mbox{\hyperlink{RotatedLabel_8cpp_source}{Rotated\+Label.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00033\ \{\ }
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{classRotatedLabel_acc7598d06870984f80e3095f0f0471da}{m\_text}}\ =\ \mbox{\hyperlink{classRotatedLabel_ada4a99aaf4caab9536bcf7831a74b46d}{text}};\ }
+\DoxyCodeLine{00035\ \ \ \ \ update();\ }
+\DoxyCodeLine{00036\ \}}
+
+\end{DoxyCode}
+\Hypertarget{classRotatedLabel_ada4a99aaf4caab9536bcf7831a74b46d}\label{classRotatedLabel_ada4a99aaf4caab9536bcf7831a74b46d} 
+\index{RotatedLabel@{RotatedLabel}!text@{text}}
+\index{text@{text}!RotatedLabel@{RotatedLabel}}
+\doxysubsubsection{\texorpdfstring{text()}{text()}}
+{\footnotesize\ttfamily QString Rotated\+Label\+::text (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8hpp_source_l00017}{17}} pliku \mbox{\hyperlink{RotatedLabel_8hpp_source}{Rotated\+Label.\+hpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00017\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classRotatedLabel_acc7598d06870984f80e3095f0f0471da}{m\_text}};\ \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classRotatedLabel_a0fd63b1c92f02fbdcc4d00ce965f095d}\label{classRotatedLabel_a0fd63b1c92f02fbdcc4d00ce965f095d} 
+\index{RotatedLabel@{RotatedLabel}!m\_angle@{m\_angle}}
+\index{m\_angle@{m\_angle}!RotatedLabel@{RotatedLabel}}
+\doxysubsubsection{\texorpdfstring{m\_angle}{m\_angle}}
+{\footnotesize\ttfamily double Rotated\+Label\+::m\+\_\+angle = 0.\+0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8hpp_source_l00025}{25}} pliku \mbox{\hyperlink{RotatedLabel_8hpp_source}{Rotated\+Label.\+hpp}}.
+
+\Hypertarget{classRotatedLabel_acc7598d06870984f80e3095f0f0471da}\label{classRotatedLabel_acc7598d06870984f80e3095f0f0471da} 
+\index{RotatedLabel@{RotatedLabel}!m\_text@{m\_text}}
+\index{m\_text@{m\_text}!RotatedLabel@{RotatedLabel}}
+\doxysubsubsection{\texorpdfstring{m\_text}{m\_text}}
+{\footnotesize\ttfamily QString Rotated\+Label\+::m\+\_\+text\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definicja w linii \mbox{\hyperlink{RotatedLabel_8hpp_source_l00024}{24}} pliku \mbox{\hyperlink{RotatedLabel_8hpp_source}{Rotated\+Label.\+hpp}}.
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{RotatedLabel_8hpp}{Rotated\+Label.\+hpp}}\item 
+\mbox{\hyperlink{RotatedLabel_8cpp}{Rotated\+Label.\+cpp}}\end{DoxyCompactItemize}

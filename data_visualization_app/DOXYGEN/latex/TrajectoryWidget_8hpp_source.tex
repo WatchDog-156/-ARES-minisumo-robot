@@ -1,0 +1,69 @@
+\doxysection{Trajectory\+Widget.\+hpp}
+\hypertarget{TrajectoryWidget_8hpp_source}{}\label{TrajectoryWidget_8hpp_source}\index{TrajectoryWidget.hpp@{TrajectoryWidget.hpp}}
+\mbox{\hyperlink{TrajectoryWidget_8hpp}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ TRAJECTORYWIDGET\_H}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00002}00002\ \textcolor{preprocessor}{\#define\ TRAJECTORYWIDGET\_H}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QWidget>}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QPointF>}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QPainter>}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <QtMath>}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <QPushButton>}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00011}\mbox{\hyperlink{classTrajectoryWidget}{00011}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTrajectoryWidget}{TrajectoryWidget}}\ :\ \textcolor{keyword}{public}\ QWidget}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00012}00012\ \{}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00013}00013\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00015}00015\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00016}00016\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classTrajectoryWidget}{TrajectoryWidget}}(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00017}00017\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTrajectoryWidget_a28baf0d6a4f4acab1da2873d0a1805c6}{update}}(\textcolor{keywordtype}{int}\ speedL,\ \textcolor{keywordtype}{int}\ speedR,\ \textcolor{keywordtype}{double}\ dt\_ms);}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00018}00018\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTrajectoryWidget_a378b641d0eb82d863b3dcfcdc19a489d}{reset}}();}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00020}00020\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00022}\mbox{\hyperlink{classTrajectoryWidget_a1432906817c56470431cfbe63ab2f77a}{00022}}\ \ \ \ \ QPushButton\ *\mbox{\hyperlink{classTrajectoryWidget_a1432906817c56470431cfbe63ab2f77a}{m\_resetButton}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00024}\mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint}{00024}}\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint}{TrajectoryPoint}}\ \{}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00025}\mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint_afed727e37cdc2b5ba5c92a0e977ae8f1}{00025}}\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint_afed727e37cdc2b5ba5c92a0e977ae8f1}{x}};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00026}\mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint_a8c8eff95fbb365ddf1247fef2466629a}{00026}}\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint_a8c8eff95fbb365ddf1247fef2466629a}{y}};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00027}\mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint_a19179e8b59e61d16592f19a739404a0d}{00027}}\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint_a19179e8b59e61d16592f19a739404a0d}{speed}};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00028}00028\ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00030}00030\ \ \ \ \ \textcolor{comment}{//stan\ robota}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00031}\mbox{\hyperlink{classTrajectoryWidget_a7c135f779fb2f380e1f0daefbd828dda}{00031}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_a7c135f779fb2f380e1f0daefbd828dda}{m\_x}}\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00032}\mbox{\hyperlink{classTrajectoryWidget_a2db977d835b535f2aa7cfa2476d0297f}{00032}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_a2db977d835b535f2aa7cfa2476d0297f}{m\_y}}\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00033}\mbox{\hyperlink{classTrajectoryWidget_abe5c82a6019f59559d307b0232db4fe2}{00033}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_abe5c82a6019f59559d307b0232db4fe2}{m\_theta}}\ =\ M\_PI/2.0;\ \textcolor{comment}{//robot\ obrocony\ na\ polnoc\ (90\ stopni)}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00035}00035\ \ \ \ \ \textcolor{comment}{//historia\ punktow\ trajektorii}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00036}\mbox{\hyperlink{classTrajectoryWidget_a2771245163d289a19c0bc62d7698699f}{00036}}\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTrajectoryWidget_a2771245163d289a19c0bc62d7698699f}{MAX\_POINTS}}\ =\ 2000;}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00037}\mbox{\hyperlink{classTrajectoryWidget_a6fbe1c7a8c32b7fc57caf2fc7c2b89b9}{00037}}\ \ \ \ \ \mbox{\hyperlink{structTrajectoryWidget_1_1TrajectoryPoint}{TrajectoryPoint}}\ \mbox{\hyperlink{classTrajectoryWidget_a6fbe1c7a8c32b7fc57caf2fc7c2b89b9}{m\_history}}[\mbox{\hyperlink{classTrajectoryWidget_a2771245163d289a19c0bc62d7698699f}{MAX\_POINTS}}];}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00038}\mbox{\hyperlink{classTrajectoryWidget_a6d85d2262cfbfc4a792228a57830cff6}{00038}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTrajectoryWidget_a6d85d2262cfbfc4a792228a57830cff6}{m\_head}}\ =\ 0;\ \textcolor{comment}{//nastepny\ punkt}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00039}\mbox{\hyperlink{classTrajectoryWidget_a689b42abb7599ac62b287579102eb84f}{00039}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTrajectoryWidget_a689b42abb7599ac62b287579102eb84f}{m\_count}}\ =\ 0;\ \textcolor{comment}{//ilos\ punktow\ aktualana}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00041}\mbox{\hyperlink{classTrajectoryWidget_a876b564e8418118677c71a47b518eab5}{00041}}\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_a876b564e8418118677c71a47b518eab5}{m\_wheelBase}}\ =\ 0.062;\ \textcolor{comment}{//rozstaw\ kol\ [m]}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00042}\mbox{\hyperlink{classTrajectoryWidget_aebf0e8f746700ccc6ece5cfb6ab58c45}{00042}}\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_aebf0e8f746700ccc6ece5cfb6ab58c45}{m\_vMax}}\ =\ 0.11;\ \textcolor{comment}{//max\ predkosc\ [m/s]}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00044}00044\ \ \ \ \ \textcolor{comment}{//skalowanie\ widoku}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00045}\mbox{\hyperlink{classTrajectoryWidget_a5b36a3f717523053eafe36f3250df5e0}{00045}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_a5b36a3f717523053eafe36f3250df5e0}{m\_scale}}\ =\ 300.0;\ \textcolor{comment}{//ilosc\ pikseli\ na\ metr}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00046}\mbox{\hyperlink{classTrajectoryWidget_aadc44df50df87cf576cb7a58c5152395}{00046}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_aadc44df50df87cf576cb7a58c5152395}{m\_offsetX}}\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00047}\mbox{\hyperlink{classTrajectoryWidget_a0c0bf2f102557c27cb8067fd323cc4ef}{00047}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_a0c0bf2f102557c27cb8067fd323cc4ef}{m\_offsetY}}\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00049}00049\ \ \ \ \ \textcolor{comment}{//aktuala\ predkosc}}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00050}\mbox{\hyperlink{classTrajectoryWidget_a91c7ad0948e04c58e38096682fe5d66c}{00050}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_a91c7ad0948e04c58e38096682fe5d66c}{m\_currentSpeedL}}\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00051}\mbox{\hyperlink{classTrajectoryWidget_a6f8281956605a0d0a3f1daaa93087ef3}{00051}}\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTrajectoryWidget_a6f8281956605a0d0a3f1daaa93087ef3}{m\_currentSpeedR}}\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00053}00053\ \ \ \ \ QColor\ \mbox{\hyperlink{classTrajectoryWidget_a38162ec08b67eb930e87a134848d9fcc}{speedToColor}}(\textcolor{keywordtype}{double}\ normalizedSpeed)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00054}00054\ \ \ \ \ QPointF\ \mbox{\hyperlink{classTrajectoryWidget_ad39f5c69f4bc4435ec81adb8f1b9fddb}{worldToScreen}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00055}00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTrajectoryWidget_a0b8173ab5a34ae744c8f47985c687fe4}{autoScale}}();}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00057}00057\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00058}00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTrajectoryWidget_a19e12e34f11e706a448e06cb1a7fc5ba}{paintEvent}}(QPaintEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00059}00059\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTrajectoryWidget_a714180130c0432a4fafd12a9cc8a542e}{resizeEvent}}(QResizeEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00060}00060\ \};}
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{TrajectoryWidget_8hpp_source_l00063}00063\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

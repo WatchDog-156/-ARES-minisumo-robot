@@ -1,0 +1,67 @@
+\doxysection{Motor\+Arrow\+Widget.\+cpp}
+\hypertarget{MotorArrowWidget_8cpp_source}{}\label{MotorArrowWidget_8cpp_source}\index{MotorArrowWidget.cpp@{MotorArrowWidget.cpp}}
+\mbox{\hyperlink{MotorArrowWidget_8cpp}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{MotorArrowWidget_8hpp}{MotorArrowWidget.hpp}}"{}}}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <QPainter>}}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00019}\mbox{\hyperlink{classMotorArrowWidget_a159abc73139d41fadb60f24e8138704b}{00019}}\ \mbox{\hyperlink{classMotorArrowWidget_a159abc73139d41fadb60f24e8138704b}{MotorArrowWidget::MotorArrowWidget}}(QWidget\ *parent)\ :\ QWidget(parent)\{}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00020}00020\ \ \ \ \ setAttribute(Qt::WA\_TranslucentBackground);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00021}00021\ \}}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00030}\mbox{\hyperlink{classMotorArrowWidget_a61e0205a3d71ba41ea53dde6a0d70a34}{00030}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMotorArrowWidget_a61e0205a3d71ba41ea53dde6a0d70a34}{MotorArrowWidget::setSpeed}}(\textcolor{keywordtype}{int}\ speed)\{}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00031}00031\ \ \ \ \ \mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\_speed}}\ =\ qBound(-\/100,\ speed,\ 100);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00032}00032\ \ \ \ \ update();}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00033}00033\ \}}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00042}\mbox{\hyperlink{classMotorArrowWidget_a446201cff8d4e09f95f6e405dd4803e8}{00042}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMotorArrowWidget_a446201cff8d4e09f95f6e405dd4803e8}{MotorArrowWidget::paintEvent}}(QPaintEvent\ *)\{}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00043}00043\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\_speed}}\ ==\ 0)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00044}00044\ \ \ \ \ QPainter\ p(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00045}00045\ \ \ \ \ p.setRenderHint(QPainter::Antialiasing);\ \textcolor{comment}{//gladkie\ krawedzie\ strzalki\ bez\ schodkow}}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00047}00047\ \ \ \ \ \textcolor{keywordtype}{bool}\ forward\ =\ \mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\_speed}}\ >\ 0;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00048}00048\ \ \ \ \ \textcolor{keywordtype}{double}\ ratio\ =\ qAbs(\mbox{\hyperlink{classMotorArrowWidget_a64e92ca25d07ae3c6994423c97efe630}{m\_speed}})\ /\ 100.0;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00050}00050\ \ \ \ \ \textcolor{keywordtype}{int}\ red\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(30\ +\ 170\ *\ ratio);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00051}00051\ \ \ \ \ \textcolor{keywordtype}{int}\ green\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(200\ -\/\ 140\ *\ ratio);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00052}00052\ \ \ \ \ QColor\ dynamicColor(red,\ green,\ 60);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00054}00054\ \ \ \ \ \textcolor{keywordtype}{int}\ midX\ \ \ \ =\ width()\ /\ 2;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00055}00055\ \ \ \ \ \textcolor{keywordtype}{int}\ fullH\ \ \ =\ height();}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00056}00056\ \ \ \ \ \textcolor{keywordtype}{int}\ arrowH\ \ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(fullH\ *\ ratio);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00057}00057\ \ \ \ \ \textcolor{keywordtype}{int}\ headH\ \ \ =\ fullH/3;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00058}00058\ \ \ \ \ \textcolor{keywordtype}{int}\ stemW\ \ \ =\ qMax(6,\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(width()\ *\ 0.40));}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00059}00059\ \ \ \ \ \textcolor{keywordtype}{int}\ headW\ \ \ =\ width()\ -\/\ 4;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00061}00061\ \ \ \ \ p.setBrush(dynamicColor);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00062}00062\ \ \ \ \ p.setPen(Qt::NoPen);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00064}00064\ \ \ \ \ \textcolor{keywordflow}{if}\ (forward)\ \{}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Strzałka\ w\ górę\ —\ rośnie\ od\ dołu}}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ topY\ =\ fullH\ -\/\ arrowH;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ headBase\ =\ topY\ +\ headH;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ QPolygon\ head;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ head\ <<\ QPoint(midX,\ topY)}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ QPoint(midX\ -\/\ headW/2,\ headBase)}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ QPoint(midX\ +\ headW/2,\ headBase);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ p.drawPolygon(head);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ p.drawRect(midX\ -\/\ stemW/2,\ headBase,\ stemW,\ fullH\ -\/\ headBase);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00076}00076\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ topY\ =\ arrowH;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ headBase\ =\ topY\ -\/\ headH;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00081}00081\ \ \ \ \ \ \ \ \ QPolygon\ head;}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00082}00082\ \ \ \ \ \ \ \ \ head\ <<\ QPoint(midX,\ topY)}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ QPoint(midX\ -\/\ headW/2,\ headBase)}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ QPoint(midX\ +\ headW/2,\ headBase);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ p.drawPolygon(head);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00087}00087\ \ \ \ \ \ \ \ \ p.drawRect(midX\ -\/\ stemW/2,\ 0,\ stemW,\ headBase);}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00088}00088\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{MotorArrowWidget_8cpp_source_l00089}00089\ \}}
+
+\end{DoxyCode}

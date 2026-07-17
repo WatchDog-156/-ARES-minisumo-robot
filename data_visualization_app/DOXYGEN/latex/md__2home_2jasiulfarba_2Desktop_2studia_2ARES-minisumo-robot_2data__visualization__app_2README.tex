@@ -1,0 +1,62 @@
+\chapter{README}
+\hypertarget{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README}{}\label{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README}\index{README@{README}}
+
+
+\hypertarget{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md6}{}\doxysection{\texorpdfstring{Panel Danych Wizualnych ARES}{Panel Danych Wizualnych ARES}}\label{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md6}
+
+
+
+
+Projekt to aplikacja okienkowa stworzona w frameworku Qt, służąca do sterowania robotem klasy Minisumo z jednoczesnym odczytem i wizualizacją danych z czujników. Głównym celem oprogramowania jest wsparcie w implementacji algorytmów sterowania i tworzeniu lepszych strategii w autonomicznych walkach robotów.
+
+
+
+
+
+\hypertarget{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md7}{}\doxysubsection{\texorpdfstring{Funkcjonalności}{Funkcjonalności}}\label{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md7}
+
+\begin{DoxyItemize}
+\item {\bfseries{Zarządzanie połączeniem}}\+: Ręczne łączenie i rozłączanie z robotem za pomocą interfejsu Bluetooth.
+\item {\bfseries{Zdalne sterowanie}}\+: Możliwość zadawania predefiniowanych komend ruchowych oraz wysyłania własnych poleceń tekstowych.
+\item {\bfseries{Wizualizacja robota (ROBOT)}}\+: Interaktywny diagram przedstawiający numeryczne dane z sensorów w czasie rzeczywistym. Czujniki odległości są reprezentowane jako stożki o zmiennej długości i kolorze. Dodatkowo wyświetlana jest aktualna moc i kierunek pracy silników.
+\item {\bfseries{Wizualizacja ścieżki (ROAD)}}\+: Wyrysowywanie przebytej przez robota drogi na siatce 1x1 m. Ścieżka zmienia kolor w zależności od prędkości, a orientację robota wskazuje wirtualna strzałka.
+\item {\bfseries{Wykresy w czasie rzeczywistym}}\+:
+\begin{DoxyItemize}
+\item {\bfseries{TOF}}\+: Dynamiczne wykresy danych z czujników odległości (IR) z możliwością wybiórczego ukrywania poszczególnych linii.
+\item {\bfseries{LINE DETECTORS}}\+: Dynamiczne wykresy odczytów z czujników białej linii (odbiciowych).
+\end{DoxyItemize}
+\item {\bfseries{Logowanie (LOG)}}\+: Dedykowane okienko do monitorowania logów przesyłanych przez platformę.
+\item {\bfseries{Wielojęzyczność}}\+: Wsparcie dla zmiany języka interfejsu użytkownika.
+\end{DoxyItemize}\hypertarget{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md8}{}\doxysubsection{\texorpdfstring{Interfejs Użytkownika}{Interfejs Użytkownika}}\label{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md8}
+Główne okno aplikacji składa się z\+:
+\begin{DoxyEnumerate}
+\item {\bfseries{Paska nawigacyjnego}} (góra okna)\+: Przyciski przełączające główne widoki wizualizacji ({\ttfamily ROBOT}, {\ttfamily ROAD}, {\ttfamily TOF}, {\ttfamily LINE DETECTORS}).
+\item {\bfseries{Obszaru roboczego}} (centrum)\+: Miejsce wyświetlania aktualnie wybranego wykresu lub diagramu.
+\item {\bfseries{Panelu kontrolnego}} (prawa strona)\+: Przyciski do połączenia Bluetooth (Connected/\+Disconnected), wybór języka, przyciski kierunkowe sterowania, pole tekstowe na komendy i przycisk do okna logów.
+\end{DoxyEnumerate}\hypertarget{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md9}{}\doxysubsection{\texorpdfstring{Protokół Komunikacyjny}{Protokół Komunikacyjny}}\label{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md9}
+Aplikacja łączy się z platformą sprzętową przy wykorzystaniu standardu {\bfseries{Bluetooth Low Energy (BLE)}} i profilu {\bfseries{Nordic UART Service (NUS)}}.
+
+
+\begin{DoxyItemize}
+\item {\bfseries{UUID Usługi}}\+: {\ttfamily 6E400001-\/\+B5\+A3-\/\+F393-\/\+E0\+A9-\/\+E50\+E24\+DCCA9E}
+\item {\bfseries{Charakterystyka TX}}\+: {\ttfamily 6E400002-\/\+B5\+A3-\/\+F393-\/\+E0\+A9-\/\+E50\+E24\+DCCA9E}
+\item {\bfseries{Charakterystyka RX}}\+: {\ttfamily 6E400003-\/\+B5\+A3-\/\+F393-\/\+E0\+A9-\/\+E50\+E24\+DCCA9E}
+\end{DoxyItemize}\hypertarget{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md10}{}\doxysubsubsection{\texorpdfstring{Struktura Ramki Danych}{Struktura Ramki Danych}}\label{md__2home_2jasiulfarba_2Desktop_2studia_2ARES-minisumo-robot_2data__visualization__app_2README_autotoc_md10}
+Dane przesyłane są w postaci ciągów znaków ASCII, a poszczególne sekcje oddzielone są spacjami\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{LINE\ a\ a\ IR\ b\ b\ b\ b\ MOTOR\ c\ c}
+
+\end{DoxyCode}
+
+
+{\bfseries{Zakresy wartości zmiennych\+:}}
+\begin{DoxyItemize}
+\item {\ttfamily a} (czujniki linii)\+: {\ttfamily 0} -\/ {\ttfamily 4095}
+\item {\ttfamily b} (czujniki IR)\+: {\ttfamily 0} -\/ {\ttfamily 800}
+\item {\ttfamily c} (silniki)\+: {\ttfamily -\/100} -\/ {\ttfamily 100}
+\end{DoxyItemize}
+
+Poprawność danych jest gwarantowana dwupoziomowo\+: w warstwie fizycznej przez sprzętowe sumy kontrolne CRC standardu BLE, a w warstwie aplikacji poprzez programową weryfikację poprawności składni oraz typów odebranych znaków.
+
+\DoxyHorRuler{0}
+ {\itshape Projekt zrealizowany w ramach przedmiotu Wizualizacja Danych Sensorycznych.} 

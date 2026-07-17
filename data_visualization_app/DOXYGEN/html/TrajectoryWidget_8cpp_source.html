@@ -1,0 +1,402 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PDW_Ares: Plik źródłowy TrajectoryWidget.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PDW_Ares
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano przez Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('TrajectoryWidget_8cpp_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">TrajectoryWidget.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="TrajectoryWidget_8cpp.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="TrajectoryWidget_8hpp.html">TrajectoryWidget.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;QResizeEvent&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="}">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classTrajectoryWidget.html#a3b75c049f2a0c004b3c437d0e1a46d06">   20</a></span><a class="code hl_function" href="classTrajectoryWidget.html#a3b75c049f2a0c004b3c437d0e1a46d06">TrajectoryWidget::TrajectoryWidget</a>(QWidget *parent) : QWidget(parent)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    setMinimumSize(200, 200);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    setStyleSheet(<span class="stringliteral">&quot;background-color: white;&quot;</span>);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#a1432906817c56470431cfbe63ab2f77a">m_resetButton</a> = <span class="keyword">new</span> QPushButton(<span class="stringliteral">&quot;Reset&quot;</span>, <span class="keyword">this</span>);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#a1432906817c56470431cfbe63ab2f77a">m_resetButton</a>-&gt;setFixedSize(100, 50);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#a1432906817c56470431cfbe63ab2f77a">m_resetButton</a>-&gt;setStyleSheet(</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="stringliteral">&quot;QPushButton {&quot;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="stringliteral">&quot;  background-color: rgba(50, 50, 50, 180);&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="stringliteral">&quot;  color: white;&quot;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="stringliteral">&quot;  border: 1px solid #888;&quot;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="stringliteral">&quot;  border-radius: 4px;&quot;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="stringliteral">&quot;  font-size: 11px;&quot;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="stringliteral">&quot;}&quot;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="stringliteral">&quot;QPushButton:hover { background-color: rgba(80, 80, 80, 200); }&quot;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="stringliteral">&quot;QPushButton:pressed { background-color: rgba(30, 30, 30, 220); }&quot;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    );</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    connect(<a class="code hl_variable" href="classTrajectoryWidget.html#a1432906817c56470431cfbe63ab2f77a">m_resetButton</a>, &amp;QPushButton::clicked, <span class="keyword">this</span>, &amp;<a class="code hl_function" href="classTrajectoryWidget.html#a378b641d0eb82d863b3dcfcdc19a489d">TrajectoryWidget::reset</a>);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_function" href="classTrajectoryWidget.html#a378b641d0eb82d863b3dcfcdc19a489d">reset</a>();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="}">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classTrajectoryWidget.html#a378b641d0eb82d863b3dcfcdc19a489d">   49</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTrajectoryWidget.html#a378b641d0eb82d863b3dcfcdc19a489d">TrajectoryWidget::reset</a>()</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>{</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">m_x</a> = 0.0;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">m_y</a> = 0.0;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a> = M_PI / 2.0;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> = 0;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> = 0;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a>] = {<a class="code hl_variable" href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">m_x</a>, <a class="code hl_variable" href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">m_y</a>, 0.0};</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> = 1;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> = 1;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a91c7ad0948e04c58e38096682fe5d66c">m_currentSpeedL</a> = 0.0;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a6f8281956605a0d0a3f1daaa93087ef3">m_currentSpeedR</a> = 0.0;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a> = 300.0;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>   QWidget::update();</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>}</div>
+</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classTrajectoryWidget.html#a28baf0d6a4f4acab1da2873d0a1805c6">   73</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTrajectoryWidget.html#a28baf0d6a4f4acab1da2873d0a1805c6">TrajectoryWidget::update</a>(<span class="keywordtype">int</span> speedL, <span class="keywordtype">int</span> speedR, <span class="keywordtype">double</span> dt_ms)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>{</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a91c7ad0948e04c58e38096682fe5d66c">m_currentSpeedL</a> = speedL / 100.0; <span class="comment">//zakres (-1 -&gt; 1) do rysowania strzalki</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>   <a class="code hl_variable" href="classTrajectoryWidget.html#a6f8281956605a0d0a3f1daaa93087ef3">m_currentSpeedR</a> = speedR / 100.0; <span class="comment">//zakres (-1 -&gt; 1) do rysowania strzalki</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>   <span class="keywordtype">double</span> vL = (speedL / 100.0) * <a class="code hl_variable" href="classTrajectoryWidget.html#aebf0e8f746700ccc6ece5cfb6ab58c45">m_vMax</a>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>   <span class="keywordtype">double</span> vR = (speedR / 100.0) * <a class="code hl_variable" href="classTrajectoryWidget.html#aebf0e8f746700ccc6ece5cfb6ab58c45">m_vMax</a>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>   <span class="keywordtype">double</span> dt = dt_ms / 1000.0; <span class="comment">//zamiana na sekundy</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>   <span class="keywordtype">double</span> v = (vL + vR) / 2.0;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>   <span class="keywordtype">double</span> w = (vR - vL) / <a class="code hl_variable" href="classTrajectoryWidget.html#a876b564e8418118677c71a47b518eab5">m_wheelBase</a>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>   <span class="keywordflow">if</span>(qAbs(w) &lt; 1e-6){</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>       <span class="comment">//ruch prostoliniowy</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>       <a class="code hl_variable" href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">m_x</a> += v*qCos(<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a>) * dt;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>       <a class="code hl_variable" href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">m_y</a> += v*qSin(<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a>) * dt;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>   } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>       <span class="comment">//ruch obrotowy</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>       <span class="keywordtype">double</span> R = v/w;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>       <a class="code hl_variable" href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">m_x</a> += R*(qSin(<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a> + w*dt) - qSin(<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a>));</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>       <a class="code hl_variable" href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">m_y</a> -= R*(qCos(<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a> + w*dt) - qCos(<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a>));</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>       <a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a> += w*dt;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>   }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>   <span class="comment">//normalizacja kata do [-pi, pi]</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>   <span class="keywordflow">while</span> (<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a> &gt; M_PI) <a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a> -=2*M_PI;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>   <span class="keywordflow">while</span> (<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a> &lt; -M_PI) <a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a> +=2*M_PI;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>   <span class="keywordtype">double</span> normalizedSpeed = (qAbs(vL) + qAbs(vR)) / (2.0 * <a class="code hl_variable" href="classTrajectoryWidget.html#aebf0e8f746700ccc6ece5cfb6ab58c45">m_vMax</a>);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>   <span class="keywordflow">if</span> (normalizedSpeed &gt; 0.01){</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a>] = {<a class="code hl_variable" href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">m_x</a>, <a class="code hl_variable" href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">m_y</a>, (vL+vR) / (2.0 * <a class="code hl_variable" href="classTrajectoryWidget.html#aebf0e8f746700ccc6ece5cfb6ab58c45">m_vMax</a>)};</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> = (<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> + 1) % <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> &lt; <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>) <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a>++;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>   }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>   <a class="code hl_function" href="classTrajectoryWidget.html#a0b8173ab5a34ae744c8f47985c687fe4">autoScale</a>();</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>   QWidget::update();</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
+</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classTrajectoryWidget.html#a0b8173ab5a34ae744c8f47985c687fe4">  117</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTrajectoryWidget.html#a0b8173ab5a34ae744c8f47985c687fe4">TrajectoryWidget::autoScale</a>()</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>{</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> &lt; 2) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordtype">int</span> firstIdx = (<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> - <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> + <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>) % <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordtype">double</span> minX = <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[firstIdx].<a class="code hl_variable" href="structTrajectoryWidget_1_1TrajectoryPoint.html#afed727e37cdc2b5ba5c92a0e977ae8f1">x</a>;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordtype">double</span> maxX = <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[firstIdx].<a class="code hl_variable" href="structTrajectoryWidget_1_1TrajectoryPoint.html#afed727e37cdc2b5ba5c92a0e977ae8f1">x</a>;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordtype">double</span> minY = <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[firstIdx].<a class="code hl_variable" href="structTrajectoryWidget_1_1TrajectoryPoint.html#a8c8eff95fbb365ddf1247fef2466629a">y</a>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">double</span> maxY = <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[firstIdx].<a class="code hl_variable" href="structTrajectoryWidget_1_1TrajectoryPoint.html#a8c8eff95fbb365ddf1247fef2466629a">y</a>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;<a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a>; i++){</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordtype">int</span> idx = (<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> - <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> + i + <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>) % <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        minX = qMin(minX, <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idx].x);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        maxX = qMax(maxX, <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idx].x);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        minY = qMin(minY, <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idx].y);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        maxY = qMax(maxY, <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idx].y);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    }</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    minX = qMin(minX, <a class="code hl_variable" href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">m_x</a>);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    maxX = qMax(maxX, <a class="code hl_variable" href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">m_x</a>);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    minY = qMin(minY, <a class="code hl_variable" href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">m_y</a>);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    maxY = qMax(maxY, <a class="code hl_variable" href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">m_y</a>);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordtype">double</span> rangeX = maxX - minX;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordtype">double</span> rangeY = maxY - minY;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordtype">double</span> range = qMax(qMax(rangeX, rangeY), 0.1); <span class="comment">//min 10cm</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordtype">double</span> margin = 0.15;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a> = qMin(width(), height()) * (1.0 - 2.0*margin) / range;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordtype">double</span> centralX = (minX + maxX) / 2.0;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keywordtype">double</span> centralY = (minY + maxY) / 2.0;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#aadc44df50df87cf576cb7a58c5152395">m_offsetX</a> = width() / 2.0 - centralX * <a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#a0c0bf2f102557c27cb8067fd323cc4ef">m_offsetY</a> = height() / 2.0 + centralY * <a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>}</div>
+</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="foldopen" id="foldopen00164" data-start="{" data-end="}">
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">  164</a></span>QPointF <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">TrajectoryWidget::worldToScreen</a>(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordflow">return</span> QPointF(<a class="code hl_variable" href="classTrajectoryWidget.html#aadc44df50df87cf576cb7a58c5152395">m_offsetX</a> + x*<a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a>, <a class="code hl_variable" href="classTrajectoryWidget.html#a0c0bf2f102557c27cb8067fd323cc4ef">m_offsetY</a> - y*<a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a>);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>}</div>
+</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="foldopen" id="foldopen00177" data-start="{" data-end="}">
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="classTrajectoryWidget.html#a38162ec08b67eb930e87a134848d9fcc">  177</a></span>QColor <a class="code hl_function" href="classTrajectoryWidget.html#a38162ec08b67eb930e87a134848d9fcc">TrajectoryWidget::speedToColor</a>(<span class="keywordtype">double</span> normalizedSpeed)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordtype">double</span> ratio = qBound(0.0, qAbs(normalizedSpeed), 1.0);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordtype">int</span> r = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(ratio*2.0*255);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordtype">int</span> g = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>((1.0 - ratio)*2.0*255);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordflow">return</span> QColor(qMin(r, 255),qMin(g, 255), 0);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>}</div>
+</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span> </div>
+<div class="foldopen" id="foldopen00195" data-start="{" data-end="}">
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="classTrajectoryWidget.html#a19e12e34f11e706a448e06cb1a7fc5ba">  195</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTrajectoryWidget.html#a19e12e34f11e706a448e06cb1a7fc5ba">TrajectoryWidget::paintEvent</a>(QPaintEvent *)</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>{</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    QPainter p(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    p.setRenderHint(QPainter::Antialiasing);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    p.fillRect(rect(), QColor(232, 232, 232));</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="comment">//siatka</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordtype">double</span> gridMeters = 0.1;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordtype">double</span> worldLeft   = (0 - <a class="code hl_variable" href="classTrajectoryWidget.html#aadc44df50df87cf576cb7a58c5152395">m_offsetX</a>) / <a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a>;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordtype">double</span> worldRight  = (width() - <a class="code hl_variable" href="classTrajectoryWidget.html#aadc44df50df87cf576cb7a58c5152395">m_offsetX</a>) / <a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a>;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordtype">double</span> worldTop    = (<a class="code hl_variable" href="classTrajectoryWidget.html#a0c0bf2f102557c27cb8067fd323cc4ef">m_offsetY</a> - height()) / <a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a>;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keywordtype">double</span> worldBottom =  <a class="code hl_variable" href="classTrajectoryWidget.html#a0c0bf2f102557c27cb8067fd323cc4ef">m_offsetY</a> / <a class="code hl_variable" href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">m_scale</a>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordtype">double</span> startX = floor(worldLeft / gridMeters)*gridMeters;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordtype">double</span> startY = floor(worldTop / gridMeters)*gridMeters;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    p.setPen(QPen(QColor(200, 200, 200), 1, Qt::DashLine));</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordflow">for</span> (<span class="keywordtype">double</span> wx = startX; wx &lt; worldRight; wx += gridMeters) {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        QPointF top = <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">worldToScreen</a>(wx, worldTop);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        QPointF bottom = <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">worldToScreen</a>(wx, worldBottom);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        p.drawLine(top, bottom);</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    }</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordflow">for</span> (<span class="keywordtype">double</span> wy = startY; wy &lt; worldBottom; wy += gridMeters) {</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        QPointF left = <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">worldToScreen</a>(worldLeft,  wy);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        QPointF right = <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">worldToScreen</a>(worldRight, wy);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        p.drawLine(left, right);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    }</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span> </div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    QPointF startScreen = <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">worldToScreen</a>(</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> &gt; 0 ? <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[(<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> - <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> + <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>)%<a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>].x : 0,</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> &gt; 0 ? <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[(<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> - <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> + <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>)%<a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>].y : 0</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    );</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    p.setPen(QPen(QColor(100, 100, 100), 1));</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    p.setBrush(QColor(150, 150, 150, 180));</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    p.drawEllipse(startScreen, 6, 6);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    p.setPen(QColor(80, 80, 80));</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    p.setFont(QFont(<span class="stringliteral">&quot;Arial&quot;</span>, 8));</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    p.drawText(startScreen + QPointF(8, -4), <span class="stringliteral">&quot;START&quot;</span>);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="comment">//Trajektoria - segmenty</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> &gt;= 2){</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i&lt;<a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a>; i++){</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>            <span class="keywordtype">int</span> idxPrev = (<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> - <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> + i - 1 + <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>)%<a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            <span class="keywordtype">int</span> idxCurr = (<a class="code hl_variable" href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">m_head</a> - <a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> + i + <a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>)%<a class="code hl_variable" href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">MAX_POINTS</a>;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            QPointF from = <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">worldToScreen</a>(<a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idxPrev].x, <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idxPrev].y);</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            QPointF to = <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">worldToScreen</a>(<a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idxCurr].x, <a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idxCurr].y);</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            QColor color = <a class="code hl_function" href="classTrajectoryWidget.html#a38162ec08b67eb930e87a134848d9fcc">speedToColor</a>(<a class="code hl_variable" href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">m_history</a>[idxCurr].speed);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>            p.setPen(QPen(color, 3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            p.drawLine(from, to);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="comment">//pozycja robota</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    QPointF robotScreen = <a class="code hl_function" href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">worldToScreen</a>(<a class="code hl_variable" href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">m_x</a>, <a class="code hl_variable" href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">m_y</a>);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> </div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="comment">//Obrot</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    p.save();</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    p.translate(robotScreen);</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    p.rotate(qRadiansToDegrees(-<a class="code hl_variable" href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">m_theta</a>)+90.0);</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="comment">//Nadwozie (prostokąt)</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> RobotWidth = 24;</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> RobotHeight = 18;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    p.setBrush(QColor(60, 60, 180, 220));</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    p.setPen(QPen(Qt::black, 1.5));</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    p.drawRect(-RobotWidth/2, -RobotHeight/2, RobotWidth, RobotHeight);</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> </div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="comment">//kola (jako male prostokaty)</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    p.setBrush(QColor(30, 30, 30));</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    p.setPen(Qt::NoPen);</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    p.drawRect(-RobotWidth/2 - 4, -RobotHeight/2 + 2, 4, RobotHeight - 4); <span class="comment">//lewe</span></div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    p.drawRect(RobotWidth/2, -RobotHeight/2 + 2, 4, RobotHeight - 4); <span class="comment">//prawe</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="comment">//strzalka przez robotem</span></div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keywordtype">double</span> vL = <a class="code hl_variable" href="classTrajectoryWidget.html#a91c7ad0948e04c58e38096682fe5d66c">m_currentSpeedL</a> * <a class="code hl_variable" href="classTrajectoryWidget.html#aebf0e8f746700ccc6ece5cfb6ab58c45">m_vMax</a>;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordtype">double</span> vR = <a class="code hl_variable" href="classTrajectoryWidget.html#a6f8281956605a0d0a3f1daaa93087ef3">m_currentSpeedR</a> * <a class="code hl_variable" href="classTrajectoryWidget.html#aebf0e8f746700ccc6ece5cfb6ab58c45">m_vMax</a>;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordtype">double</span> v = (vL + vR) / 2.0;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keywordflow">if</span>(qAbs(v) &gt; 0.01){</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keywordtype">int</span> arrowLength = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(8 + 24*qAbs(v)/<a class="code hl_variable" href="classTrajectoryWidget.html#aebf0e8f746700ccc6ece5cfb6ab58c45">m_vMax</a>);</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        <span class="keywordtype">int</span> dir = (v&gt;0) ? -1 : 1; <span class="comment">// -1 do przodu (gora)</span></div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        p.setPen(QPen(Qt::red, 2));</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        p.setBrush(Qt::red);</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="keywordtype">int</span> startY = dir * RobotHeight/2;</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        <span class="keywordtype">int</span> topY = dir * (RobotHeight/2 + arrowLength);</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        <span class="comment">//trzon</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        p.drawLine(0, startY, 0, topY);</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span> </div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="comment">//grot</span></div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        QPolygon arrowHead;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        arrowHead &lt;&lt; QPoint(0, topY)</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>                  &lt;&lt; QPoint(-4, topY - dir*7)</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>                  &lt;&lt; QPoint(4, topY - dir*7);</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        p.drawPolygon(arrowHead);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    }</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    p.restore();</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>}</div>
+</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
+<div class="foldopen" id="foldopen00308" data-start="{" data-end="}">
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="classTrajectoryWidget.html#a714180130c0432a4fafd12a9cc8a542e">  308</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTrajectoryWidget.html#a714180130c0432a4fafd12a9cc8a542e">TrajectoryWidget::resizeEvent</a>(QResizeEvent *event)</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>{</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    QWidget::resizeEvent(event);</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <a class="code hl_variable" href="classTrajectoryWidget.html#a1432906817c56470431cfbe63ab2f77a">m_resetButton</a>-&gt;move(width() - <a class="code hl_variable" href="classTrajectoryWidget.html#a1432906817c56470431cfbe63ab2f77a">m_resetButton</a>-&gt;width() - 6, 6);</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span> </div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordflow">if</span>(<a class="code hl_variable" href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">m_count</a> &lt; 2){</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>        <a class="code hl_variable" href="classTrajectoryWidget.html#aadc44df50df87cf576cb7a58c5152395">m_offsetX</a> = width() / 2.0;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        <a class="code hl_variable" href="classTrajectoryWidget.html#a0c0bf2f102557c27cb8067fd323cc4ef">m_offsetY</a> = height() / 2.0;</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    }</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <a class="code hl_function" href="classTrajectoryWidget.html#a0b8173ab5a34ae744c8f47985c687fe4">autoScale</a>();</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>}</div>
+</div>
+<div class="ttc" id="aTrajectoryWidget_8hpp_html"><div class="ttname"><a href="TrajectoryWidget_8hpp.html">TrajectoryWidget.hpp</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a0b8173ab5a34ae744c8f47985c687fe4"><div class="ttname"><a href="classTrajectoryWidget.html#a0b8173ab5a34ae744c8f47985c687fe4">TrajectoryWidget::autoScale</a></div><div class="ttdeci">void autoScale()</div><div class="ttdoc">Funckja obliczająca skalę widgetu trajektorii.</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8cpp_source.html#l00117">TrajectoryWidget.cpp:117</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a0c0bf2f102557c27cb8067fd323cc4ef"><div class="ttname"><a href="classTrajectoryWidget.html#a0c0bf2f102557c27cb8067fd323cc4ef">TrajectoryWidget::m_offsetY</a></div><div class="ttdeci">double m_offsetY</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00047">TrajectoryWidget.hpp:47</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a1432906817c56470431cfbe63ab2f77a"><div class="ttname"><a href="classTrajectoryWidget.html#a1432906817c56470431cfbe63ab2f77a">TrajectoryWidget::m_resetButton</a></div><div class="ttdeci">QPushButton * m_resetButton</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00022">TrajectoryWidget.hpp:22</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a19e12e34f11e706a448e06cb1a7fc5ba"><div class="ttname"><a href="classTrajectoryWidget.html#a19e12e34f11e706a448e06cb1a7fc5ba">TrajectoryWidget::paintEvent</a></div><div class="ttdeci">void paintEvent(QPaintEvent *event) override</div><div class="ttdoc">Funkcja rysująca widget trajektorii.</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8cpp_source.html#l00195">TrajectoryWidget.cpp:195</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a2771245163d289a19c0bc62d7698699f"><div class="ttname"><a href="classTrajectoryWidget.html#a2771245163d289a19c0bc62d7698699f">TrajectoryWidget::MAX_POINTS</a></div><div class="ttdeci">static constexpr int MAX_POINTS</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00036">TrajectoryWidget.hpp:36</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a28baf0d6a4f4acab1da2873d0a1805c6"><div class="ttname"><a href="classTrajectoryWidget.html#a28baf0d6a4f4acab1da2873d0a1805c6">TrajectoryWidget::update</a></div><div class="ttdeci">void update(int speedL, int speedR, double dt_ms)</div><div class="ttdoc">Funkcja aktualizująca informację o położeniu robota na trajektorii.</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8cpp_source.html#l00073">TrajectoryWidget.cpp:73</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a2db977d835b535f2aa7cfa2476d0297f"><div class="ttname"><a href="classTrajectoryWidget.html#a2db977d835b535f2aa7cfa2476d0297f">TrajectoryWidget::m_y</a></div><div class="ttdeci">double m_y</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00032">TrajectoryWidget.hpp:32</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a378b641d0eb82d863b3dcfcdc19a489d"><div class="ttname"><a href="classTrajectoryWidget.html#a378b641d0eb82d863b3dcfcdc19a489d">TrajectoryWidget::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Funkcja resetująca widget trajektorii.</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8cpp_source.html#l00049">TrajectoryWidget.cpp:49</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a38162ec08b67eb930e87a134848d9fcc"><div class="ttname"><a href="classTrajectoryWidget.html#a38162ec08b67eb930e87a134848d9fcc">TrajectoryWidget::speedToColor</a></div><div class="ttdeci">QColor speedToColor(double normalizedSpeed) const</div><div class="ttdoc">Funkcja określająca kolor ścieżki w zależności od prędkości robota.</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8cpp_source.html#l00177">TrajectoryWidget.cpp:177</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a3b75c049f2a0c004b3c437d0e1a46d06"><div class="ttname"><a href="classTrajectoryWidget.html#a3b75c049f2a0c004b3c437d0e1a46d06">TrajectoryWidget::TrajectoryWidget</a></div><div class="ttdeci">TrajectoryWidget(QWidget *parent=nullptr)</div><div class="ttdoc">Konstruktor nowego obiektu TrajectoryWidget.</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8cpp_source.html#l00020">TrajectoryWidget.cpp:20</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a5b36a3f717523053eafe36f3250df5e0"><div class="ttname"><a href="classTrajectoryWidget.html#a5b36a3f717523053eafe36f3250df5e0">TrajectoryWidget::m_scale</a></div><div class="ttdeci">double m_scale</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00045">TrajectoryWidget.hpp:45</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a689b42abb7599ac62b287579102eb84f"><div class="ttname"><a href="classTrajectoryWidget.html#a689b42abb7599ac62b287579102eb84f">TrajectoryWidget::m_count</a></div><div class="ttdeci">int m_count</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00039">TrajectoryWidget.hpp:39</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a6d85d2262cfbfc4a792228a57830cff6"><div class="ttname"><a href="classTrajectoryWidget.html#a6d85d2262cfbfc4a792228a57830cff6">TrajectoryWidget::m_head</a></div><div class="ttdeci">int m_head</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00038">TrajectoryWidget.hpp:38</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a6f8281956605a0d0a3f1daaa93087ef3"><div class="ttname"><a href="classTrajectoryWidget.html#a6f8281956605a0d0a3f1daaa93087ef3">TrajectoryWidget::m_currentSpeedR</a></div><div class="ttdeci">double m_currentSpeedR</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00051">TrajectoryWidget.hpp:51</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a6fbe1c7a8c32b7fc57caf2fc7c2b89b9"><div class="ttname"><a href="classTrajectoryWidget.html#a6fbe1c7a8c32b7fc57caf2fc7c2b89b9">TrajectoryWidget::m_history</a></div><div class="ttdeci">TrajectoryPoint m_history[MAX_POINTS]</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00037">TrajectoryWidget.hpp:37</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a714180130c0432a4fafd12a9cc8a542e"><div class="ttname"><a href="classTrajectoryWidget.html#a714180130c0432a4fafd12a9cc8a542e">TrajectoryWidget::resizeEvent</a></div><div class="ttdeci">void resizeEvent(QResizeEvent *event) override</div><div class="ttdoc">Funkcja obsługuje zdarzenie zmiany rozmiaru widgetu.</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8cpp_source.html#l00308">TrajectoryWidget.cpp:308</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a7c135f779fb2f380e1f0daefbd828dda"><div class="ttname"><a href="classTrajectoryWidget.html#a7c135f779fb2f380e1f0daefbd828dda">TrajectoryWidget::m_x</a></div><div class="ttdeci">double m_x</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00031">TrajectoryWidget.hpp:31</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a876b564e8418118677c71a47b518eab5"><div class="ttname"><a href="classTrajectoryWidget.html#a876b564e8418118677c71a47b518eab5">TrajectoryWidget::m_wheelBase</a></div><div class="ttdeci">const double m_wheelBase</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00041">TrajectoryWidget.hpp:41</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_a91c7ad0948e04c58e38096682fe5d66c"><div class="ttname"><a href="classTrajectoryWidget.html#a91c7ad0948e04c58e38096682fe5d66c">TrajectoryWidget::m_currentSpeedL</a></div><div class="ttdeci">double m_currentSpeedL</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00050">TrajectoryWidget.hpp:50</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_aadc44df50df87cf576cb7a58c5152395"><div class="ttname"><a href="classTrajectoryWidget.html#aadc44df50df87cf576cb7a58c5152395">TrajectoryWidget::m_offsetX</a></div><div class="ttdeci">double m_offsetX</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00046">TrajectoryWidget.hpp:46</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_abe5c82a6019f59559d307b0232db4fe2"><div class="ttname"><a href="classTrajectoryWidget.html#abe5c82a6019f59559d307b0232db4fe2">TrajectoryWidget::m_theta</a></div><div class="ttdeci">double m_theta</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00033">TrajectoryWidget.hpp:33</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_ad39f5c69f4bc4435ec81adb8f1b9fddb"><div class="ttname"><a href="classTrajectoryWidget.html#ad39f5c69f4bc4435ec81adb8f1b9fddb">TrajectoryWidget::worldToScreen</a></div><div class="ttdeci">QPointF worldToScreen(double x, double y) const</div><div class="ttdoc">Funkcja przeliczająca współrzędne świata rzeczywistego na współrzędne ekranu.</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8cpp_source.html#l00164">TrajectoryWidget.cpp:164</a></div></div>
+<div class="ttc" id="aclassTrajectoryWidget_html_aebf0e8f746700ccc6ece5cfb6ab58c45"><div class="ttname"><a href="classTrajectoryWidget.html#aebf0e8f746700ccc6ece5cfb6ab58c45">TrajectoryWidget::m_vMax</a></div><div class="ttdeci">const double m_vMax</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00042">TrajectoryWidget.hpp:42</a></div></div>
+<div class="ttc" id="astructTrajectoryWidget_1_1TrajectoryPoint_html_a8c8eff95fbb365ddf1247fef2466629a"><div class="ttname"><a href="structTrajectoryWidget_1_1TrajectoryPoint.html#a8c8eff95fbb365ddf1247fef2466629a">TrajectoryWidget::TrajectoryPoint::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00026">TrajectoryWidget.hpp:26</a></div></div>
+<div class="ttc" id="astructTrajectoryWidget_1_1TrajectoryPoint_html_afed727e37cdc2b5ba5c92a0e977ae8f1"><div class="ttname"><a href="structTrajectoryWidget_1_1TrajectoryPoint.html#afed727e37cdc2b5ba5c92a0e977ae8f1">TrajectoryWidget::TrajectoryPoint::x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="TrajectoryWidget_8hpp_source.html#l00025">TrajectoryWidget.hpp:25</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="TrajectoryWidget_8cpp.html">TrajectoryWidget.cpp</a></li>
+    <li class="footer">Wygenerowano przez <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>
